@@ -315,7 +315,11 @@ p{margin:0}
     <section class="rv" aria-labelledby="h-rsvp">
       <h2 id="h-rsvp">Kindly reply</h2>
       <p class="lead">We would love to celebrate with you. Kindly confirm your attendance by Sunday 28 February 2027.</p>
-      <div class="btns" id="rsvp-box" hidden><a class="btn solid" id="rsvp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Reply on WhatsApp</a></div>
+      <div class="btns" id="rsvp-box" hidden>
+        <a class="btn solid" id="rsvp-yes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yes, I will attend</a>
+        <a class="btn" id="rsvp-no" target="_blank" rel="noopener">Sorry, I can't attend</a>
+        <p class="small" style="margin-top:2px">Both open WhatsApp with your reply ready to send.</p>
+      </div>
       <p class="small" id="rsvp-later">Reply details will follow. Please save the date.</p>
       <p class="small" id="rsvp-call" hidden>or call Mr. Kamrul Hasan Shayok<br><a href="tel:+61415297149" style="font-style:normal;font-weight:600;color:var(--gold-lt)">+61 415 297 149</a></p>
     </section>
@@ -427,7 +431,17 @@ $("#tap").addEventListener("click",onTap);
 $("#skip").addEventListener("click",function(e){e.stopPropagation();finish()});
 /* a tap anywhere on the envelope opens it; a second tap during the animation skips ahead */
 opener.addEventListener("click",function(){if(!opened)openInvite();else finish()});
-document.addEventListener("keydown",function(e){if(opener.classList.contains("gone"))return;if(e.key==="Escape"&&opened)finish()});
+document.addEventListener("keydown",function(e){
+  if(opener.classList.contains("gone"))return;
+  if(e.key==="Escape"&&opened){finish();return}
+  if(e.key!=="Tab")return;
+  var f=(opened?[mbtn,$("#skip")]:[$("#seal"),$("#tap"),mbtn]).filter(function(el){return el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden"});
+  if(!f.length)return;
+  var i=f.indexOf(document.activeElement);
+  e.preventDefault();
+  var n=e.shiftKey?(i<=0?f.length-1:i-1):(i<0||i===f.length-1?0:i+1);
+  f[n].focus();
+});
 $("#replay").addEventListener("click",replay);
 site.setAttribute("inert","");
 function hideCue(){cue.classList.remove("show")}
@@ -444,8 +458,11 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
   var RSVP_NUMBER="61415297149"; /* bride's father, Mr. Kamrul Hasan Shayok */
   if(!RSVP_NUMBER)return;
   var to="";try{to=(new URLSearchParams(location.search).get("to")||"").trim().slice(0,60)}catch(e){}
-  var msg="Assalamu alaikum. "+(to?"This is "+to+". ":"")+"Thank you for the invitation to Shaira & Nahid's wedding reception on Friday 26 March 2027.\n\nAttendance (please write Yes or No): \nNumber attending (including yourself): ";
-  $("#rsvp").href="https://wa.me/"+RSVP_NUMBER+"?text="+encodeURIComponent(msg);
+  var hi="Assalamu alaikum. "+(to?"This is "+to+". ":"")+"Thank you for the invitation to Shaira & Nahid's wedding reception on Friday 26 March 2027.\n\n";
+  var yes=hi+"Insha'Allah, we will attend.\nNumber attending (including me): ";
+  var no=hi+"Unfortunately we are unable to attend. Wishing Shaira and Nahid every blessing.";
+  $("#rsvp-yes").href="https://wa.me/"+RSVP_NUMBER+"?text="+encodeURIComponent(yes);
+  $("#rsvp-no").href="https://wa.me/"+RSVP_NUMBER+"?text="+encodeURIComponent(no);
   $("#rsvp-box").hidden=false; $("#rsvp-later").hidden=true; $("#rsvp-call").hidden=false;
 })();
 
@@ -453,7 +470,7 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
 (function(){
   var start=Date.UTC(2027,2,26,5,30,0), end=Date.UTC(2027,2,26,11,0,0), box=$("#count"), note=$("#count-note"), iv;
   function tick(){var now=Date.now();
-    if(now>=start){box.hidden=true;note.textContent=now>=end?"Alhamdulillah. Thank you for celebrating with us.":"Today is the day. We can't wait to see you.";clearInterval(iv);return}
+    if(now>=start){box.hidden=true;if(now>=end){note.textContent="Alhamdulillah. Thank you for celebrating with us.";clearInterval(iv)}else{note.textContent="Today is the day. We can't wait to see you."}return}
     var ms=start-now;var d=Math.floor(ms/864e5);ms-=d*864e5;var h=Math.floor(ms/36e5);ms-=h*36e5;var m=Math.floor(ms/6e4);
     $("#cd-d").textContent=d;$("#cd-h").textContent=h;$("#cd-m").textContent=m}
   iv=setInterval(tick,30000);tick();
