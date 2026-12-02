@@ -832,7 +832,7 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
 
 /* ---- RSVP (The Knot style): find your invitation, reply per person, saved to the Google Sheet ---- */
 (function(){
-  var RSVP_API=""; /* Apps Script web app URL ending in /exec */
+  var RSVP_API="https://script.google.com/macros/s/AKfycbyw-d5IgHYmxcZ5Voofxdw5srXDqrDX-n1YqdfFKSX4T-SetxDlSe9Mi-pR-dygiS0B/exec"; /* Apps Script web app (Google Sheet "Shaira & Nahid Wedding RSVP") */
   var ov=$("#rsvp-ov"), steps=["rv-find","rv-reply","rv-done","rv-soon"], err=$("#rv-err"), prog=$("#rv-prog"), party=null, typed="", lastFocus=null;
   function step(id,p){steps.forEach(function(x){$("#"+x).hidden=x!==id});err.hidden=true;prog.style.width=(p||10)+"%"}
   function fail(m){err.textContent=m;err.hidden=false}
