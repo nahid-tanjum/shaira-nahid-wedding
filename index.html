@@ -498,33 +498,39 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
 .ev-place b{font-family:var(--caps);letter-spacing:.08em;color:#FFFDF9}
 .ev-attire{font-size:16.5px;font-style:italic;color:#F0D082;margin-top:4px!important}
 .btn.big{min-height:58px;font-size:20px;letter-spacing:.2em;font-family:var(--caps)}
-#rsvp-ov{position:fixed;inset:0;z-index:60;background:#FFF9F2;color:#3E2418;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#rsvp-ov{position:fixed;inset:0;z-index:60;background:#FFFCF8;color:#3A2A24;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:var(--serif)}
 #rsvp-ov[hidden]{display:none!important}
-.rv-top{position:sticky;top:0;z-index:1;background:#FFF9F2;padding:max(12px,env(safe-area-inset-top,0px)) 16px 0;text-align:center}
-.rv-label{display:block;font-family:var(--caps);font-size:14px;letter-spacing:.3em;color:#7A3A33;line-height:44px}
-.rv-x{position:absolute;right:8px;top:max(12px,env(safe-area-inset-top,0px));width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;color:#7A3A33}
-.rv-bar{height:4px;border-radius:4px;background:#EFE2D6;margin:6px 0 0;overflow:hidden}
-.rv-bar i{display:block;height:100%;width:10%;background:#9C4C42;transition:width .4s ease}
-.rv-body{width:100%;max-width:460px;margin:0 auto;padding:34px 22px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
-.rv-body h3{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.25;color:#7A3A33}
-.rv-step{display:flex;flex-direction:column;gap:16px}
-.rv-p{margin:0;font-size:18px;line-height:1.55;color:#5A3A2C}
-.rv-hello{margin:0;font-family:var(--script);font-size:38px;line-height:1.2;color:#9C4239}
-#rsvp-ov .field span{color:#7A3A33}
-#rsvp-ov .field input,#rsvp-ov .field textarea{background:#fff;color:#3E2418;border:1.5px solid #CDB6A6;border-radius:8px;font-size:19px}
-#rsvp-ov .field input:focus,#rsvp-ov .field textarea:focus{outline:2px solid #9C4C42}
-#rsvp-ov .btn{color:#7A3A33;border-color:#9C4C42}
-#rsvp-ov .btn.solid{background:#8E463E;border-color:#8E463E;color:#FFF6EE}
-#rsvp-ov .btn:disabled{opacity:.6}
-#rsvp-ov .linkbtn{color:#7A3A33}
-#rsvp-ov .err{background:#FBE3DE;color:#8E2A1E}
-.rv-person{border:1px solid #E3D2C4;border-radius:12px;margin:0;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
-.rv-person legend{padding:0 6px;font-family:var(--caps);font-weight:600;font-size:15px;letter-spacing:.08em;color:#7A3A33}
-.rv-person label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border:1.5px solid #E3D2C4;border-radius:10px;font-size:18px;cursor:pointer;background:#fff}
-.rv-person label:has(input:checked){border-color:#9C4C42;background:#FBEFEA}
-.rv-person input{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border-radius:50%;border:2px solid #B08A7A;background:#fff;display:grid;place-content:center}
-.rv-person input::before{content:"";width:12px;height:12px;border-radius:50%;background:#9C4C42;transform:scale(0);transition:transform .15s}
-.rv-person input:checked{border-color:#9C4C42}.rv-person input:checked::before{transform:scale(1)}
+.rv-top{position:sticky;top:0;z-index:2;background:#FFFCF8;padding:max(10px,env(safe-area-inset-top,0px)) 16px 0;text-align:center}
+.rv-label{display:block;font-family:var(--caps);font-size:15px;letter-spacing:.22em;color:#6E332C;line-height:44px}
+.rv-x{position:absolute;right:6px;top:max(10px,env(safe-area-inset-top,0px));width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:#3A2A24;cursor:pointer}
+.rv-bar{height:4px;border-radius:4px;background:#EEE6DF;overflow:hidden}
+.rv-bar i{display:block;height:100%;width:8%;background:#6E332C;border-radius:4px;transition:width .45s ease}
+.rv-body{max-width:420px;margin:0 auto;padding:clamp(40px,9vh,90px) 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.rv-step{display:flex;flex-direction:column;gap:18px}
+.rv-center{text-align:center;align-items:stretch}
+.rv-step h3{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.2;color:#6E332C}
+.rv-p{margin:0;font-size:18px;line-height:1.55;color:#4A3A33}
+.fl{position:relative;display:block}
+.fl input,.fl textarea{display:block;width:100%;min-height:56px;padding:24px 14px 8px;border:1px solid #3A2A24;border-radius:2px;background:#fff;color:#3A2A24;font:inherit;font-size:18px}
+.fl textarea{min-height:96px;resize:vertical}
+.fl span{position:absolute;left:14px;top:17px;font-size:17px;color:#7A6A62;pointer-events:none;transition:all .15s ease}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span,.fl textarea:focus+span,.fl textarea:not(:placeholder-shown)+span{top:7px;font-size:12px;color:#6E332C}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:#6E332C;box-shadow:0 0 0 1px #6E332C}
+.rv-miss{margin:-6px 0 0;font-size:15px;line-height:1.45;color:#8E2A1E}
+.rv-btn{min-height:52px;border:0;border-radius:2px;background:#6E332C;color:#FFF6EE;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.02em;cursor:pointer}
+.rv-btn:hover{background:#5A2823}
+.rv-btn:disabled,.rv-btn.busy{opacity:.55;cursor:progress}
+.rv-link{align-self:center;min-height:44px;border:0;background:none;color:#6E332C;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rv-err{margin:14px 0 0;font-size:15px;color:#8E2A1E}
+.rv-people{display:flex;flex-direction:column;border-top:1px solid #E6DCD4}
+.rv-guest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 0;border-bottom:1px solid #E6DCD4}
+.rv-gname{margin:0;font-size:19px;font-weight:600;color:#3A2A24}
+.rv-pills{display:flex;gap:8px}
+.rv-pills label{position:relative;cursor:pointer}
+.rv-pills input{position:absolute;opacity:0;width:1px;height:1px}
+.rv-pills span{display:inline-flex;align-items:center;justify-content:center;min-width:98px;min-height:44px;padding:0 16px;border:1px solid #3A2A24;border-radius:999px;font-size:16px;color:#3A2A24;background:#fff;transition:all .15s ease}
+.rv-pills input:checked+span{background:#6E332C;border-color:#6E332C;color:#FFF6EE}
+.rv-pills input:focus-visible+span{outline:2px solid #6E332C;outline-offset:2px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -680,31 +686,30 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
 <div id="rsvp-ov" role="dialog" aria-modal="true" aria-labelledby="rv-title" hidden>
   <div class="rv-top"><span class="rv-label">RSVP</span><button type="button" class="rv-x" id="rv-x" aria-label="Close RSVP">&times;</button><div class="rv-bar"><i id="rv-prog"></i></div></div>
   <div class="rv-body">
-    <h3 id="rv-title">Shaira &amp; Nahid's Wedding</h3>
     <form id="rv-find" class="rv-step" novalidate>
+      <h3 id="rv-title">Shaira &amp; Nahid's Wedding</h3>
       <p class="rv-p">If you're responding for you and a guest (or your family), you'll be able to RSVP for your entire group.</p>
-      <label class="field"><span>Full name</span><input id="rv-name" autocomplete="name" required minlength="3" maxlength="80" placeholder="Full name"></label>
-      <button class="btn solid" type="submit" id="rv-findbtn">Find your invitation</button>
+      <label class="fl"><input id="rv-name" autocomplete="name" required minlength="3" maxlength="80" placeholder=" "><span>Full Name</span></label>
+      <p class="rv-miss" id="rv-miss" hidden>Oops! We're having trouble finding your invite. Please try another spelling of your name or contact the couple.</p>
+      <button class="rv-btn" type="submit" id="rv-findbtn">Find Your Invitation</button>
     </form>
     <form id="rv-reply" class="rv-step" novalidate hidden>
-      <p class="rv-hello" id="rv-hello"></p>
-      <p class="rv-p" id="rv-note"></p>
-      <div id="rv-people"></div>
-      <div id="rv-count-box" class="field" hidden><span>How many people, including you?</span><input id="rv-count" type="number" min="1" max="10" value="1" inputmode="numeric"></div>
-      <label class="field" id="rv-diet-box"><span>Dietary needs (optional)</span><input id="rv-diet" maxlength="300"></label>
-      <label class="field"><span>A note for the couple (optional)</span><textarea id="rv-msg" rows="3" maxlength="600"></textarea></label>
-      <label class="field"><span>Phone (optional)</span><input id="rv-phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <h3 id="rv-party"></h3>
+      <p class="rv-p">Wedding Reception · Friday, 26 March 2027 · 4:30 pm<br>Bramleigh Estate, Warrandyte</p>
+      <div id="rv-people" class="rv-people"></div>
+      <label class="fl"><input id="rv-diet" maxlength="300" placeholder=" "><span>Dietary restrictions (optional)</span></label>
+      <label class="fl"><textarea id="rv-msg" rows="3" maxlength="600" placeholder=" "></textarea><span>Message to the couple (optional)</span></label>
       <input id="rv-web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <button class="btn solid" type="submit" id="rv-send">Submit RSVP</button>
-      <button class="linkbtn" type="button" id="rv-back">Not you? Search again</button>
+      <button class="rv-btn" type="submit" id="rv-send">Submit RSVP</button>
+      <button class="rv-link" type="button" id="rv-back">Not you? Search again</button>
     </form>
-    <div id="rv-done" class="rv-step" hidden tabindex="-1">
-      <p class="rv-hello" id="rv-dt"></p><p class="rv-p" id="rv-dp"></p>
-      <button class="btn solid" type="button" id="rv-close2">Back to the invitation</button>
-      <button class="linkbtn" type="button" id="rv-again">Change my reply</button>
+    <div id="rv-done" class="rv-step rv-center" hidden tabindex="-1">
+      <h3 id="rv-dt"></h3><p class="rv-p" id="rv-dp"></p>
+      <button class="rv-btn" type="button" id="rv-close2">Back to the invitation</button>
+      <button class="rv-link" type="button" id="rv-again">Change my reply</button>
     </div>
-    <div id="rv-soon" class="rv-step" hidden><p class="rv-p">Online RSVP opens very soon. Please check back shortly, insha'Allah.</p><button class="btn solid" type="button" id="rv-close3">Back to the invitation</button></div>
-    <p class="err" id="rv-err" role="alert" hidden></p>
+    <div id="rv-soon" class="rv-step" hidden><p class="rv-p">Online RSVP opens very soon.</p><button class="rv-btn" type="button" id="rv-close3">Back to the invitation</button></div>
+    <p class="rv-err" id="rv-err" role="alert" hidden></p>
   </div>
 </div>
 <button id="music-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6l11-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span id="music-label">Music on</span></button>
@@ -830,46 +835,48 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
 })();
 
 
-/* ---- RSVP (The Knot style): find your invitation, reply per person, saved to the Google Sheet ---- */
+/* ---- RSVP (The Knot style): find your invitation, accept/decline per guest, saved to the Google Sheet ---- */
 (function(){
-  var RSVP_API="https://script.google.com/macros/s/AKfycbyw-d5IgHYmxcZ5Voofxdw5srXDqrDX-n1YqdfFKSX4T-SetxDlSe9Mi-pR-dygiS0B/exec"; /* Apps Script web app (Google Sheet "Shaira & Nahid Wedding RSVP") */
-  var ov=$("#rsvp-ov"), steps=["rv-find","rv-reply","rv-done","rv-soon"], err=$("#rv-err"), prog=$("#rv-prog"), party=null, typed="", lastFocus=null;
-  function step(id,p){steps.forEach(function(x){$("#"+x).hidden=x!==id});err.hidden=true;prog.style.width=(p||10)+"%"}
+  var RSVP_API="https://script.google.com/macros/s/AKfycbyw-d5IgHYmxcZ5Voofxdw5srXDqrDX-n1YqdfFKSX4T-SetxDlSe9Mi-pR-dygiS0B/exec";
+  var ov=$("#rsvp-ov"), steps=["rv-find","rv-reply","rv-done","rv-soon"], err=$("#rv-err"), prog=$("#rv-prog"), party=null, lastFocus=null;
+  function step(id,p){steps.forEach(function(x){$("#"+x).hidden=x!==id});err.hidden=true;prog.style.width=(p||8)+"%";ov.scrollTop=0}
   function fail(m){err.textContent=m;err.hidden=false}
-  function busy(b,on,t){b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=t}else if(b.dataset.t)b.textContent=b.dataset.t}
-  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;ov.hidden=false;document.body.classList.add("locked");
-    if(!RSVP_API){step("rv-soon",100)}else{step("rv-find",12);try{var to=(new URLSearchParams(location.search).get("to")||"").trim();if(to.length>2&&!/\b(family|uncle|aunty|auntie|bhai|apa|guests?)\b/i.test(to)&&!$("#rv-name").value)$("#rv-name").value=to}catch(x){}}
-    setTimeout(function(){var f=ov.querySelector(".rv-step:not([hidden]) input, .rv-step:not([hidden]) button");if(f)f.focus()},50)}
+  function busy(b,on){b.disabled=on;b.classList.toggle("busy",on)}
+  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;ov.hidden=false;document.body.classList.add("locked");$("#rv-miss").hidden=true;
+    step(RSVP_API?"rv-find":"rv-soon",RSVP_API?8:100);
+    setTimeout(function(){var f=ov.querySelector(".rv-step:not([hidden]) input");if(f)f.focus()},60)}
   function close(){ov.hidden=true;document.body.classList.remove("locked");if(lastFocus)try{lastFocus.focus()}catch(x){}}
   [].forEach.call(document.querySelectorAll("[data-rsvp]"),function(b){b.addEventListener("click",open)});
-  $("#rv-x").addEventListener("click",close);$("#rv-close2").addEventListener("click",close);$("#rv-close3").addEventListener("click",close);
+  ["rv-x","rv-close2","rv-close3"].forEach(function(id){$("#"+id).addEventListener("click",close)});
   document.addEventListener("keydown",function(e){if(!ov.hidden&&e.key==="Escape")close()});
-  function personRow(nm,i){var d=document.createElement("fieldset");d.className="rv-person";var lg=document.createElement("legend");lg.textContent=nm;d.appendChild(lg);
-    [["yes","Joyfully accept"],["no","Regretfully decline"]].forEach(function(o){var l=document.createElement("label"),r=document.createElement("input"),t=document.createElement("span");r.type="radio";r.name="p"+i;r.value=o[0];t.textContent=o[1];l.appendChild(r);l.appendChild(t);d.appendChild(l)});return d}
-  $("#rv-find").addEventListener("submit",function(e){e.preventDefault();typed=$("#rv-name").value.replace(/\s+/g," ").trim();
-    if(typed.length<3){fail("Please type your full name.");return}
-    var b=$("#rv-findbtn");busy(b,true,"Searching…");
-    fetch(RSVP_API+"?action=find&name="+encodeURIComponent(typed)).then(function(r){return r.json()}).then(function(d){busy(b,false);party=d&&d.found?d.party:null;
-      var box=$("#rv-people");box.innerHTML="";$("#rv-reply").reset();
-      if(party){$("#rv-hello").textContent=party.name;$("#rv-note").textContent=d.previous&&d.previous.attending?"We already have your reply. Choose again below to change it.":"Please reply for each person on your invitation.";
-        party.people.forEach(function(nm,i){box.appendChild(personRow(nm,i))});$("#rv-count-box").hidden=true}
-      else{$("#rv-hello").textContent=typed;$("#rv-note").textContent="We couldn't find that exact name on our guest list. Please check the spelling, or reply below and we will confirm with you.";box.appendChild(personRow(typed,0));$("#rv-count-box").hidden=false}
+  function row(nm,i){var d=document.createElement("div");d.className="rv-guest";d.setAttribute("role","radiogroup");
+    var n=document.createElement("p");n.className="rv-gname";n.id="g"+i;n.textContent=nm;d.setAttribute("aria-labelledby",n.id);d.appendChild(n);
+    var w=document.createElement("div");w.className="rv-pills";
+    [["yes","Accept"],["no","Decline"]].forEach(function(o){var l=document.createElement("label"),r=document.createElement("input"),t=document.createElement("span");r.type="radio";r.name="p"+i;r.value=o[0];t.textContent=o[1];l.appendChild(r);l.appendChild(t);w.appendChild(l)});
+    d.appendChild(w);return d}
+  $("#rv-name").addEventListener("input",function(){$("#rv-miss").hidden=true});
+  $("#rv-find").addEventListener("submit",function(e){e.preventDefault();var typed=$("#rv-name").value.replace(/\s+/g," ").trim();
+    if(typed.length<3){$("#rv-name").focus();return}
+    var b=$("#rv-findbtn");busy(b,true);$("#rv-miss").hidden=true;
+    fetch(RSVP_API+"?action=find&name="+encodeURIComponent(typed)).then(function(r){return r.json()}).then(function(d){busy(b,false);
+      if(!d||!d.found){$("#rv-miss").hidden=false;return}
+      party=d.party;$("#rv-reply").reset();$("#rv-party").textContent=party.name;
+      var box=$("#rv-people");box.innerHTML="";party.people.forEach(function(nm,i){box.appendChild(row(nm,i))});
       step("rv-reply",55);var f=box.querySelector("input");if(f)f.focus()
     }).catch(function(){busy(b,false);fail("We couldn't reach the RSVP just now. Please try again in a moment.")})});
-  $("#rv-back").addEventListener("click",function(){step("rv-find",12);$("#rv-name").focus()});
-  $("#rv-again").addEventListener("click",function(){step("rv-find",12);$("#rv-name").focus()});
-  $("#rv-reply").addEventListener("submit",function(e){e.preventDefault();
-    var names=party?party.people:[typed],yes=[],no=[],missing=false;
-    names.forEach(function(nm,i){var r=$("#rv-reply").querySelector('input[name="p'+i+'"]:checked');if(!r)missing=true;else(r.value==="yes"?yes:no).push(nm)});
-    if(missing){fail("Please choose accept or decline for each person.");return}
-    var att=yes.length?"yes":"no", count=party?yes.length:(yes.length?Math.max(1,Math.min(10,+$("#rv-count").value||1)):0);
-    var msg=$("#rv-msg").value; if(no.length&&yes.length)msg="Not attending: "+no.join(", ")+(msg?" | "+msg:"");
-    var body={partyId:party?party.id:"",name:party?party.name:typed,attending:att,people:yes,count:count,dietary:$("#rv-diet").value,message:msg,phone:$("#rv-phone").value,website:$("#rv-web").value,page:location.search.slice(0,100)};
-    var b=$("#rv-send");busy(b,true,"Sending…");
+  function again(){step("rv-find",8);$("#rv-name").focus()}
+  $("#rv-back").addEventListener("click",again);$("#rv-again").addEventListener("click",again);
+  $("#rv-reply").addEventListener("submit",function(e){e.preventDefault();if(!party)return;
+    var yes=[],no=[],missing=false;
+    party.people.forEach(function(nm,i){var r=$("#rv-reply").querySelector('input[name="p'+i+'"]:checked');if(!r)missing=true;else(r.value==="yes"?yes:no).push(nm)});
+    if(missing){fail("Please choose Accept or Decline for each guest.");return}
+    var msg=$("#rv-msg").value;if(no.length)msg="Declined: "+no.join(", ")+(msg?" | "+msg:"");
+    var body={partyId:party.id,name:party.name,attending:yes.length?"yes":"no",people:yes,count:yes.length,dietary:$("#rv-diet").value,message:msg,phone:"",website:$("#rv-web").value,page:location.search.slice(0,100)};
+    var b=$("#rv-send");busy(b,true);
     fetch(RSVP_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){busy(b,false);
       if(!d||!d.ok){fail((d&&d.error)||"Something went wrong. Please try again.");return}
-      $("#rv-dt").textContent=att==="yes"?"Thank you!":"Thank you for letting us know";
-      $("#rv-dp").textContent=att==="yes"?"Your RSVP is saved: "+d.count+(d.count===1?" person":" people")+" attending. We can't wait to celebrate with you, insha'Allah.":"Your reply is saved. You will be missed, and we are grateful for your duas.";
+      $("#rv-dt").textContent=yes.length?"Thank you for your RSVP":"Thank you for letting us know";
+      $("#rv-dp").textContent=yes.length?"We can't wait to celebrate with you, insha'Allah.":"You will be missed, and we are grateful for your duas.";
       step("rv-done",100);try{$("#rv-done").focus()}catch(x){}
     }).catch(function(){busy(b,false);fail("We couldn't send your RSVP. Please try again in a moment.")})});
 })();
