@@ -283,7 +283,7 @@ p{margin:0}
         <a class="btn solid" id="gcal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Add to Google Calendar</a>
         <a class="btn" id="ical" href="shaira-nahid-wedding.ics" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Add to Apple / Outlook</a>
       </div>
-      <p class="small" style="margin-top:8px">Counting down to the day</p>
+      <p class="small" style="margin-top:8px" id="count-note">Counting down to the day</p>
       <div class="count" id="count">
         <div><b id="cd-d">–</b><span>Days</span></div><div><b id="cd-h">–</b><span>Hours</span></div><div><b id="cd-m">–</b><span>Minutes</span></div>
       </div>
@@ -449,13 +449,14 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
   $("#rsvp-box").hidden=false; $("#rsvp-later").hidden=true; $("#rsvp-call").hidden=false;
 })();
 
-/* ---- countdown to 4:30 pm AEDT (UTC+11), Friday 26 March 2027 ---- */
+/* ---- countdown to 4:30 pm AEDT (UTC+11), Friday 26 March 2027; reception ends 10 pm ---- */
 (function(){
-  var target=Date.UTC(2027,2,26,5,30,0);
-  function tick(){var ms=Math.max(0,target-Date.now());var d=Math.floor(ms/864e5);ms-=d*864e5;var h=Math.floor(ms/36e5);ms-=h*36e5;var m=Math.floor(ms/6e4);
-    $("#cd-d").textContent=d;$("#cd-h").textContent=h;$("#cd-m").textContent=m;
-    if(target<=Date.now())$("#count").setAttribute("aria-label","Today is the day")}
-  tick();setInterval(tick,30000);
+  var start=Date.UTC(2027,2,26,5,30,0), end=Date.UTC(2027,2,26,11,0,0), box=$("#count"), note=$("#count-note"), iv;
+  function tick(){var now=Date.now();
+    if(now>=start){box.hidden=true;note.textContent=now>=end?"Alhamdulillah. Thank you for celebrating with us.":"Today is the day. We can't wait to see you.";clearInterval(iv);return}
+    var ms=start-now;var d=Math.floor(ms/864e5);ms-=d*864e5;var h=Math.floor(ms/36e5);ms-=h*36e5;var m=Math.floor(ms/6e4);
+    $("#cd-d").textContent=d;$("#cd-h").textContent=h;$("#cd-m").textContent=m}
+  iv=setInterval(tick,30000);tick();
 })();
 
 /* ---- reveal sections as they scroll in ---- */
