@@ -343,8 +343,8 @@ html.t-palace .pcover::before{content:"";position:absolute;inset:-40px;backgroun
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
 html.t-palace .pcover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(60,22,18,0) 52%,rgba(60,22,18,.55) 70%,rgba(52,18,14,.9) 100%)}
 .pmono{position:absolute;left:0;top:0;width:1080px;height:900px;transform-origin:0 0;transform:scale(var(--k,.4));transition:opacity .5s}
-.pmono .plaque{position:absolute;left:310px;top:250px;width:460px;height:250px;transform-origin:50% -250px;animation:sway 4s ease-in-out infinite alternate}
-.pmono .plaque .str{position:absolute;bottom:100%;height:260px}.pmono .plaque .str.l{left:70px}.pmono .plaque .str.r{right:70px}
+.pmono .plaque{position:absolute;left:310px;top:340px;width:460px;height:250px;transform-origin:50% -250px;animation:sway 4s ease-in-out infinite alternate}
+.pmono .plaque .str{position:absolute;bottom:100%;height:360px}.pmono .plaque .str.l{left:70px}.pmono .plaque .str.r{right:70px}
 .pmono .mono-l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px}
 .pmono .mono-l em{font-family:var(--script);font-style:normal;font-size:120px;color:#B8913F;margin:0 4px;transform:translateY(10px)}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
@@ -478,6 +478,15 @@ html.t-palace #opener.s2 .pcover::after{opacity:0}
   html.t-palace #site{scroll-padding-top:70px}
   html{scroll-padding-top:72px}
 }
+
+/* ---- palace phone round 3 (Meta AI) ---- */
+.tel{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-style:normal;font-weight:600;font-size:18px;color:var(--gold-lt);text-underline-offset:4px}
+html.t-palace .tel{color:#F0D082}
+.pmono .plaque::before{content:"";position:absolute;inset:-10px -26px;border-radius:26px;background:linear-gradient(180deg,rgba(255,249,235,.94),rgba(250,236,214,.92));border:4px solid #D9B266;box-shadow:inset 0 0 0 10px rgba(255,249,235,.6),inset 0 0 0 12px rgba(201,162,39,.55),0 18px 40px rgba(60,20,14,.35)}
+.pmono .mono-l{z-index:1}
+.pmono .plaque .str{width:5px}
+html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(184,140,80,.32) 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(184,140,80,.32) 22px 23px),#F1D7CB}
+@media (max-width:899px){html.t-palace .tabs{background:rgba(58,26,24,.98)}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -617,7 +626,7 @@ html.t-palace #opener.s2 .pcover::after{opacity:0}
         <p class="small" style="margin-top:2px">Both open WhatsApp with your reply written. For “Yes”, please add the number attending before you send.</p>
       </div>
       <p class="small" id="rsvp-later">Reply details will follow. Please save the date.</p>
-      <p class="small" id="rsvp-call" hidden>or call Mr. Kamrul Hasan Shayok<br><a href="tel:+61415297149" style="font-style:normal;font-weight:600;color:var(--gold-lt)">+61 415 297 149</a></p>
+      <p class="small" id="rsvp-call" hidden>or call Mr. Kamrul Hasan Shayok<br><a class="tel" href="tel:+61415297149">+61 415 297 149</a></p>
     </section>
 
     <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
@@ -633,10 +642,10 @@ html.t-palace #opener.s2 .pcover::after{opacity:0}
     <section class="rv" id="sec-qa" aria-labelledby="h-qa">
       <h2 id="h-qa">Q &amp; A</h2>
       <div class="qa">
-                <details><summary>Who is included in my invitation?</summary><p>When you find your invitation in the RSVP, you will see the names of everyone it includes. Please reply for each of them.</p></details>
-        <details><summary>How do I get there?</summary><p>Bramleigh Estate is at 420 Ringwood–Warrandyte Road, Warrandyte, in Melbourne's north-east. Use "Open in Google Maps" in the Venue section for directions.</p></details>
-        <details><summary>Can I change my reply?</summary><p>Yes. Search for your name again in the RSVP and send a new reply. Your latest reply is the one we use.</p></details>
-        <details><summary>Who can I contact with questions?</summary><p>Please call or WhatsApp Mr. Kamrul Hasan Shayok on <a href="tel:+61415297149">+61 415 297 149</a>.</p></details>
+                <details open><summary>Who is included in my invitation?</summary><p>When you find your invitation in the RSVP, you will see the names of everyone it includes. Please reply for each of them.</p></details>
+        <details open><summary>How do I get there?</summary><p>Bramleigh Estate is at 420 Ringwood–Warrandyte Road, Warrandyte, in Melbourne's north-east. Use "Open in Google Maps" in the Venue section for directions.</p></details>
+        <details open><summary>Can I change my reply?</summary><p>Yes. Search for your name again in the RSVP and send a new reply. Your latest reply is the one we use.</p></details>
+        <details open><summary>Who can I contact with questions?</summary><p>Please call or WhatsApp Mr. Kamrul Hasan Shayok on <a href="tel:+61415297149">+61 415 297 149</a>.</p></details>
       </div>
     </section>
 
