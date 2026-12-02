@@ -567,7 +567,7 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
   <button class="skip" id="skip" type="button">Skip</button>
 </div>
 
-<div id="pbg" aria-hidden="true"><img src="img/palace-arch.webp" alt="" loading="lazy"></div>
+<div id="pbg" aria-hidden="true"><img data-src="img/palace-arch.webp" alt=""></div>
 <main id="site" aria-label="Wedding invitation">
   <nav class="tabs" aria-label="Sections"><a href="#top">Invite</a><a href="#sec-date">Schedule</a><a href="#sec-venue">Venue</a><a href="#sec-rsvp" data-rsvp>RSVP</a><a href="#sec-qa">Q &amp; A</a></nav>
   <article class="folio" id="top">
@@ -784,6 +784,7 @@ function finish(){
 }
 function openInvite(){
   if(opened)return; opened=true;
+  var bg=document.querySelector("#pbg img"); if(bg&&!bg.src&&bg.dataset.src)bg.src=bg.dataset.src;
   if(wantMusic)play();
   if(reduce){finish();return}
   opener.classList.add("s1");
