@@ -325,7 +325,7 @@ p{margin:0}
     <section class="rv" aria-labelledby="h-dress">
       <h2 id="h-dress">Dress code</h2>
       <p class="bigline">Formal</p>
-      <p class="lead">Formal or traditional attire is warmly welcomed. Wear whatever you feel most comfortable in.</p>
+      <p class="lead">Formal or traditional attire is warmly welcomed.</p>
     </section>
 
     <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
@@ -444,7 +444,7 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
   var RSVP_NUMBER="61415297149"; /* bride's father, Mr. Kamrul Hasan Shayok */
   if(!RSVP_NUMBER)return;
   var to="";try{to=(new URLSearchParams(location.search).get("to")||"").trim().slice(0,60)}catch(e){}
-  var msg="Assalamu alaikum. "+(to?"This is "+to+". ":"")+"Thank you for the invitation to Shaira & Nahid's wedding reception on Friday 26 March 2027.\nAttending: Yes / No\nNumber of guests: ";
+  var msg="Assalamu alaikum. "+(to?"This is "+to+". ":"")+"Thank you for the invitation to Shaira & Nahid's wedding reception on Friday 26 March 2027.\n\nAttendance (please write Yes or No): \nNumber attending (including yourself): ";
   $("#rsvp").href="https://wa.me/"+RSVP_NUMBER+"?text="+encodeURIComponent(msg);
   $("#rsvp-box").hidden=false; $("#rsvp-later").hidden=true; $("#rsvp-call").hidden=false;
 })();
