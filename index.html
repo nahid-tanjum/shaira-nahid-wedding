@@ -488,6 +488,44 @@ html.t-palace .tel{color:#F0D082}
 html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(184,140,80,.32) 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(184,140,80,.32) 22px 23px),#F1D7CB}
 @media (max-width:899px){html.t-palace .tabs{background:rgba(58,26,24,.98)}}
 
+/* ---- RSVP: event card + full-screen RSVP page (The Knot style) ---- */
+.event{width:100%;max-width:420px;border:1px solid rgba(240,208,130,.6);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;text-align:center;background:rgba(0,0,0,.08)}
+.event p{margin:0}
+.ev-kind{font-family:var(--caps);font-weight:600;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#F0D082}
+.ev-date{font-size:22px;font-weight:600;color:#FFFDF9}
+.ev-time{font-size:19px;color:#FFFDF9}
+.ev-place{font-size:18px;line-height:1.5;color:#FFEEDD;margin-top:6px!important}
+.ev-place b{font-family:var(--caps);letter-spacing:.08em;color:#FFFDF9}
+.ev-attire{font-size:16.5px;font-style:italic;color:#F0D082;margin-top:4px!important}
+.btn.big{min-height:58px;font-size:20px;letter-spacing:.2em;font-family:var(--caps)}
+#rsvp-ov{position:fixed;inset:0;z-index:60;background:#FFF9F2;color:#3E2418;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#rsvp-ov[hidden]{display:none!important}
+.rv-top{position:sticky;top:0;z-index:1;background:#FFF9F2;padding:max(12px,env(safe-area-inset-top,0px)) 16px 0;text-align:center}
+.rv-label{display:block;font-family:var(--caps);font-size:14px;letter-spacing:.3em;color:#7A3A33;line-height:44px}
+.rv-x{position:absolute;right:8px;top:max(12px,env(safe-area-inset-top,0px));width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;color:#7A3A33}
+.rv-bar{height:4px;border-radius:4px;background:#EFE2D6;margin:6px 0 0;overflow:hidden}
+.rv-bar i{display:block;height:100%;width:10%;background:#9C4C42;transition:width .4s ease}
+.rv-body{width:100%;max-width:460px;margin:0 auto;padding:34px 22px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.rv-body h3{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.25;color:#7A3A33}
+.rv-step{display:flex;flex-direction:column;gap:16px}
+.rv-p{margin:0;font-size:18px;line-height:1.55;color:#5A3A2C}
+.rv-hello{margin:0;font-family:var(--script);font-size:38px;line-height:1.2;color:#9C4239}
+#rsvp-ov .field span{color:#7A3A33}
+#rsvp-ov .field input,#rsvp-ov .field textarea{background:#fff;color:#3E2418;border:1.5px solid #CDB6A6;border-radius:8px;font-size:19px}
+#rsvp-ov .field input:focus,#rsvp-ov .field textarea:focus{outline:2px solid #9C4C42}
+#rsvp-ov .btn{color:#7A3A33;border-color:#9C4C42}
+#rsvp-ov .btn.solid{background:#8E463E;border-color:#8E463E;color:#FFF6EE}
+#rsvp-ov .btn:disabled{opacity:.6}
+#rsvp-ov .linkbtn{color:#7A3A33}
+#rsvp-ov .err{background:#FBE3DE;color:#8E2A1E}
+.rv-person{border:1px solid #E3D2C4;border-radius:12px;margin:0;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.rv-person legend{padding:0 6px;font-family:var(--caps);font-weight:600;font-size:15px;letter-spacing:.08em;color:#7A3A33}
+.rv-person label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border:1.5px solid #E3D2C4;border-radius:10px;font-size:18px;cursor:pointer;background:#fff}
+.rv-person label:has(input:checked){border-color:#9C4C42;background:#FBEFEA}
+.rv-person input{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border-radius:50%;border:2px solid #B08A7A;background:#fff;display:grid;place-content:center}
+.rv-person input::before{content:"";width:12px;height:12px;border-radius:50%;background:#9C4C42;transform:scale(0);transition:transform .15s}
+.rv-person input:checked{border-color:#9C4C42}.rv-person input:checked::before{transform:scale(1)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
@@ -531,7 +569,7 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
 
 <div id="pbg" aria-hidden="true"><img src="img/palace-arch.webp" alt="" loading="lazy"></div>
 <main id="site" aria-label="Wedding invitation">
-  <nav class="tabs" aria-label="Sections"><a href="#top">Invite</a><a href="#sec-date">Schedule</a><a href="#sec-venue">Venue</a><a href="#sec-rsvp">RSVP</a><a href="#sec-qa">Q &amp; A</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="#top">Invite</a><a href="#sec-date">Schedule</a><a href="#sec-venue">Venue</a><a href="#sec-rsvp" data-rsvp>RSVP</a><a href="#sec-qa">Q &amp; A</a></nav>
   <article class="folio" id="top">
     <h1 class="sr" id="title" tabindex="-1">Wedding invitation: Shaira Afrida Oyshee and Nahid Tanjum, Friday 26 March 2027</h1>
     <section>
@@ -593,40 +631,17 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
     <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
 
     <section class="rv" id="sec-rsvp" aria-labelledby="h-rsvp">
-      <h2 id="h-rsvp">Kindly reply</h2>
-      <p class="lead">We would love to celebrate with you. Kindly confirm your attendance by Sunday 28 February 2027.</p>
-      <div id="rsvp-app" hidden>
-        <form id="f-find" class="form" novalidate>
-          <label class="field"><span>Your full name, as on your invitation</span><input id="q-name" name="name" autocomplete="name" required minlength="3" maxlength="80"></label>
-          <button class="btn solid" type="submit" id="b-find">Find my invitation</button>
-          <p class="small">If you are replying for your family, you can reply for everyone together.</p>
-        </form>
-        <form id="f-reply" class="form" novalidate hidden>
-          <p class="found" id="r-hello"></p>
-          <fieldset class="choice"><legend>Will you be joining us?</legend>
-            <label><input type="radio" name="att" value="yes"><span>Joyfully accept</span></label>
-            <label><input type="radio" name="att" value="no"><span>Regretfully decline</span></label>
-          </fieldset>
-          <fieldset class="people" id="r-people-box" hidden><legend>Who is coming?</legend><div id="r-people"></div></fieldset>
-          <label class="field" id="r-count-box" hidden><span>How many people, including you?</span><input id="r-count" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
-          <label class="field" id="r-diet-box" hidden><span>Any dietary needs? (optional)</span><input id="r-diet" maxlength="300"></label>
-          <label class="field"><span>A message for the couple (optional)</span><textarea id="r-msg" rows="3" maxlength="600"></textarea></label>
-          <label class="field"><span>Your phone number (optional)</span><input id="r-phone" type="tel" autocomplete="tel" maxlength="30"></label>
-          <input id="r-web" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <button class="btn solid" type="submit" id="b-send">Send my reply</button>
-          <button class="linkbtn" type="button" id="b-back">Not you? Search again</button>
-        </form>
-        <div id="rsvp-done" class="form" hidden tabindex="-1"><p class="found" id="d-title"></p><p class="lead" id="d-text"></p><button class="linkbtn" type="button" id="b-again">Change my reply</button></div>
-        <p class="err" id="rsvp-err" role="alert" hidden></p>
+      <h2 id="h-rsvp">RSVP</h2>
+      <div class="event">
+        <p class="ev-kind">Wedding Reception</p>
+        <p class="ev-date">Friday, 26 March 2027</p>
+        <p class="ev-time">From 4:30 pm</p>
+        <p class="ev-place"><b>Bramleigh Estate</b><br>420 Ringwood–Warrandyte Road<br>Warrandyte VIC 3113</p>
+        <p class="ev-attire">Attire: Formal or traditional</p>
       </div>
-      <p class="small" id="wa-intro" hidden style="margin-top:10px">Prefer WhatsApp?</p>
-      <div class="btns" id="rsvp-box" hidden>
-        <a class="btn solid" id="rsvp-yes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yes, I will attend</a>
-        <a class="btn" id="rsvp-no" target="_blank" rel="noopener">Sorry, I can't attend</a>
-        <p class="small" style="margin-top:2px">Both open WhatsApp with your reply written. For “Yes”, please add the number attending before you send.</p>
-      </div>
-      <p class="small" id="rsvp-later">Reply details will follow. Please save the date.</p>
-      <p class="small" id="rsvp-call" hidden>or call Mr. Kamrul Hasan Shayok<br><a class="tel" href="tel:+61415297149">+61 415 297 149</a></p>
+      <p class="lead">Kindly reply by Sunday 28 February 2027.</p>
+      <div class="btns"><button class="btn solid big" type="button" data-rsvp>RSVP</button></div>
+      <p class="small">If you are replying for yourself and a guest, or your family, you can reply for your whole group.</p>
     </section>
 
     <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
@@ -662,6 +677,36 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
   <div style="text-align:center"><button class="replay" id="replay" type="button">Replay the opening</button></div>
 </main>
 
+<div id="rsvp-ov" role="dialog" aria-modal="true" aria-labelledby="rv-title" hidden>
+  <div class="rv-top"><span class="rv-label">RSVP</span><button type="button" class="rv-x" id="rv-x" aria-label="Close RSVP">&times;</button><div class="rv-bar"><i id="rv-prog"></i></div></div>
+  <div class="rv-body">
+    <h3 id="rv-title">Shaira &amp; Nahid's Wedding</h3>
+    <form id="rv-find" class="rv-step" novalidate>
+      <p class="rv-p">If you're responding for you and a guest (or your family), you'll be able to RSVP for your entire group.</p>
+      <label class="field"><span>Full name</span><input id="rv-name" autocomplete="name" required minlength="3" maxlength="80" placeholder="Full name"></label>
+      <button class="btn solid" type="submit" id="rv-findbtn">Find your invitation</button>
+    </form>
+    <form id="rv-reply" class="rv-step" novalidate hidden>
+      <p class="rv-hello" id="rv-hello"></p>
+      <p class="rv-p" id="rv-note"></p>
+      <div id="rv-people"></div>
+      <div id="rv-count-box" class="field" hidden><span>How many people, including you?</span><input id="rv-count" type="number" min="1" max="10" value="1" inputmode="numeric"></div>
+      <label class="field" id="rv-diet-box"><span>Dietary needs (optional)</span><input id="rv-diet" maxlength="300"></label>
+      <label class="field"><span>A note for the couple (optional)</span><textarea id="rv-msg" rows="3" maxlength="600"></textarea></label>
+      <label class="field"><span>Phone (optional)</span><input id="rv-phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <input id="rv-web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button class="btn solid" type="submit" id="rv-send">Submit RSVP</button>
+      <button class="linkbtn" type="button" id="rv-back">Not you? Search again</button>
+    </form>
+    <div id="rv-done" class="rv-step" hidden tabindex="-1">
+      <p class="rv-hello" id="rv-dt"></p><p class="rv-p" id="rv-dp"></p>
+      <button class="btn solid" type="button" id="rv-close2">Back to the invitation</button>
+      <button class="linkbtn" type="button" id="rv-again">Change my reply</button>
+    </div>
+    <div id="rv-soon" class="rv-step" hidden><p class="rv-p">Online RSVP opens very soon. Please check back shortly, insha'Allah.</p><button class="btn solid" type="button" id="rv-close3">Back to the invitation</button></div>
+    <p class="err" id="rv-err" role="alert" hidden></p>
+  </div>
+</div>
 <button id="music-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6l11-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span id="music-label">Music on</span></button>
 <div id="cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
 <audio id="music" src="music.mp3" loop preload="none"></audio>
@@ -783,71 +828,49 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
   $("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Shaira & Nahid · Wedding Reception")+"&dates=20270326T053000Z/20270326T110000Z&ctz=Australia/Melbourne&location="+encodeURIComponent("Bramleigh Estate, 420 Ringwood-Warrandyte Road, Warrandyte VIC 3113")+"&details="+encodeURIComponent(details);
 })();
 
-/* ---- RSVP on WhatsApp once a number is set ---- */
-(function(){
-  var RSVP_NUMBER="61415297149"; /* bride's father, Mr. Kamrul Hasan Shayok */
-  if(!RSVP_NUMBER)return;
-  var to="";try{to=(new URLSearchParams(location.search).get("to")||"").trim().slice(0,60)}catch(e){}
-  var hi="Assalamu alaikum. "+(to?"This is "+to+". ":"")+"Thank you for the invitation to Shaira & Nahid's wedding reception on Friday 26 March 2027.\n\n";
-  var yes=hi+"Insha'Allah, we will attend.\nNumber attending (including me): ";
-  var no=hi+"Unfortunately we are unable to attend. Wishing Shaira and Nahid every blessing.";
-  $("#rsvp-yes").href="https://wa.me/"+RSVP_NUMBER+"?text="+encodeURIComponent(yes);
-  $("#rsvp-no").href="https://wa.me/"+RSVP_NUMBER+"?text="+encodeURIComponent(no);
-  $("#rsvp-box").hidden=false; $("#rsvp-later").hidden=true; $("#rsvp-call").hidden=false;
-})();
 
-/* ---- online RSVP (Google Sheet via Apps Script) ---- */
+/* ---- RSVP (The Knot style): find your invitation, reply per person, saved to the Google Sheet ---- */
 (function(){
   var RSVP_API=""; /* Apps Script web app URL ending in /exec */
-  if(!RSVP_API)return;
-  var app=$("#rsvp-app"), fFind=$("#f-find"), fReply=$("#f-reply"), done=$("#rsvp-done"), err=$("#rsvp-err");
-  app.hidden=false; $("#rsvp-later").hidden=true; $("#wa-intro").hidden=false;
-  var party=null, typed="";
-  try{var to=(new URLSearchParams(location.search).get("to")||"").trim(); if(to.length>2&&!/\b(family|uncle|aunty|auntie|bhai|apa)\b/i.test(to))$("#q-name").value=to}catch(e){}
-  function show(el){[fFind,fReply,done].forEach(function(x){x.hidden=x!==el});err.hidden=true}
+  var ov=$("#rsvp-ov"), steps=["rv-find","rv-reply","rv-done","rv-soon"], err=$("#rv-err"), prog=$("#rv-prog"), party=null, typed="", lastFocus=null;
+  function step(id,p){steps.forEach(function(x){$("#"+x).hidden=x!==id});err.hidden=true;prog.style.width=(p||10)+"%"}
   function fail(m){err.textContent=m;err.hidden=false}
-  function busy(b,on,label){b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=label}else if(b.dataset.t){b.textContent=b.dataset.t}}
-  function att(){var r=fReply.querySelector('input[name=att]:checked');return r?r.value:""}
-  function sync(){var yes=att()==="yes";$("#r-people-box").hidden=!(yes&&party&&party.people.length>1);$("#r-count-box").hidden=!(yes&&!party);$("#r-diet-box").hidden=!yes}
-  fReply.addEventListener("change",function(e){
-    if(e.target.name==="att")sync();
-    if(party&&e.target.closest("#r-people")){var boxes=[].slice.call(fReply.querySelectorAll("#r-people input")),n=boxes.filter(function(b){return b.checked}).length;boxes.forEach(function(b){b.disabled=!b.checked&&n>=party.seats})}
-  });
-  fFind.addEventListener("submit",function(e){
-    e.preventDefault(); typed=$("#q-name").value.replace(/\s+/g," ").trim();
+  function busy(b,on,t){b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=t}else if(b.dataset.t)b.textContent=b.dataset.t}
+  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;ov.hidden=false;document.body.classList.add("locked");
+    if(!RSVP_API){step("rv-soon",100)}else{step("rv-find",12);try{var to=(new URLSearchParams(location.search).get("to")||"").trim();if(to.length>2&&!/\b(family|uncle|aunty|auntie|bhai|apa|guests?)\b/i.test(to)&&!$("#rv-name").value)$("#rv-name").value=to}catch(x){}}
+    setTimeout(function(){var f=ov.querySelector(".rv-step:not([hidden]) input, .rv-step:not([hidden]) button");if(f)f.focus()},50)}
+  function close(){ov.hidden=true;document.body.classList.remove("locked");if(lastFocus)try{lastFocus.focus()}catch(x){}}
+  [].forEach.call(document.querySelectorAll("[data-rsvp]"),function(b){b.addEventListener("click",open)});
+  $("#rv-x").addEventListener("click",close);$("#rv-close2").addEventListener("click",close);$("#rv-close3").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(!ov.hidden&&e.key==="Escape")close()});
+  function personRow(nm,i){var d=document.createElement("fieldset");d.className="rv-person";var lg=document.createElement("legend");lg.textContent=nm;d.appendChild(lg);
+    [["yes","Joyfully accept"],["no","Regretfully decline"]].forEach(function(o){var l=document.createElement("label"),r=document.createElement("input"),t=document.createElement("span");r.type="radio";r.name="p"+i;r.value=o[0];t.textContent=o[1];l.appendChild(r);l.appendChild(t);d.appendChild(l)});return d}
+  $("#rv-find").addEventListener("submit",function(e){e.preventDefault();typed=$("#rv-name").value.replace(/\s+/g," ").trim();
     if(typed.length<3){fail("Please type your full name.");return}
-    var b=$("#b-find"); busy(b,true,"Searching…");
-    fetch(RSVP_API+"?action=find&name="+encodeURIComponent(typed)).then(function(r){return r.json()}).then(function(d){
-      busy(b,false); party=d&&d.found?d.party:null; fReply.reset();
-      var hello=$("#r-hello"), box=$("#r-people"); box.innerHTML="";
-      if(party){
-        hello.textContent="Welcome, "+party.name;
-        party.people.forEach(function(nm,i){var l=document.createElement("label"),c=document.createElement("input"),t=document.createElement("span");c.type="checkbox";c.value=nm;c.checked=i<party.seats;t.textContent=nm;l.appendChild(c);l.appendChild(t);box.appendChild(l)});
-        if(d.previous&&d.previous.attending){var pv=document.createElement("p");pv.className="small";pv.textContent="We already have your reply ("+(d.previous.attending==="Yes"?"attending, "+d.previous.count:"not attending")+"). You can change it here.";hello.after(pv)}
-      }else{
-        hello.textContent="Dear "+typed+",";
-        var nf=document.createElement("p");nf.className="small";nf.textContent="We could not find that exact name on our list. Please check the spelling, or simply reply below and we will confirm with you.";hello.after(nf);
-      }
-      show(fReply); sync(); hello.scrollIntoView({block:"center"});
-    }).catch(function(){busy(b,false);fail("We could not reach the RSVP right now. Please try again, or reply on WhatsApp below.")});
-  });
-  $("#b-back").addEventListener("click",function(){fReply.querySelectorAll("p.small").forEach(function(x){x.remove()});show(fFind);$("#q-name").focus()});
-  $("#b-again").addEventListener("click",function(){fReply.querySelectorAll("p.small").forEach(function(x){x.remove()});show(fFind);$("#q-name").focus()});
-  fReply.addEventListener("submit",function(e){
-    e.preventDefault(); var a=att(); if(!a){fail("Please choose whether you can join us.");return}
-    var people=party?[].slice.call(fReply.querySelectorAll("#r-people input:checked")).map(function(c){return c.value}):[];
-    if(a==="yes"&&party&&party.people.length>1&&!people.length){fail("Please tick who is coming.");return}
-    if(a==="yes"&&party&&party.people.length===1)people=party.people.slice();
-    var count=a==="yes"?(party?people.length:Math.max(1,Math.min(10,+$("#r-count").value||1))):0;
-    var body={partyId:party?party.id:"",name:party?party.name:typed,attending:a,people:people,count:count,dietary:$("#r-diet").value,message:$("#r-msg").value,phone:$("#r-phone").value,website:$("#r-web").value,page:location.search.slice(0,100)};
-    var b=$("#b-send"); busy(b,true,"Sending…");
-    fetch(RSVP_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
-      busy(b,false); if(!d||!d.ok){fail((d&&d.error)||"Something went wrong. Please try again.");return}
-      $("#d-title").textContent=a==="yes"?"Thank you!":"Thank you for letting us know";
-      $("#d-text").textContent=a==="yes"?"Your reply is saved: "+d.count+(d.count===1?" person":" people")+" attending. We can't wait to celebrate with you, insha'Allah.":"Your reply is saved. You will be missed, and we are grateful for your duas.";
-      show(done); try{done.focus()}catch(x){}
-    }).catch(function(){busy(b,false);fail("We could not send your reply. Please try again, or reply on WhatsApp below.")});
-  });
+    var b=$("#rv-findbtn");busy(b,true,"Searching…");
+    fetch(RSVP_API+"?action=find&name="+encodeURIComponent(typed)).then(function(r){return r.json()}).then(function(d){busy(b,false);party=d&&d.found?d.party:null;
+      var box=$("#rv-people");box.innerHTML="";$("#rv-reply").reset();
+      if(party){$("#rv-hello").textContent=party.name;$("#rv-note").textContent=d.previous&&d.previous.attending?"We already have your reply. Choose again below to change it.":"Please reply for each person on your invitation.";
+        party.people.forEach(function(nm,i){box.appendChild(personRow(nm,i))});$("#rv-count-box").hidden=true}
+      else{$("#rv-hello").textContent=typed;$("#rv-note").textContent="We couldn't find that exact name on our guest list. Please check the spelling, or reply below and we will confirm with you.";box.appendChild(personRow(typed,0));$("#rv-count-box").hidden=false}
+      step("rv-reply",55);var f=box.querySelector("input");if(f)f.focus()
+    }).catch(function(){busy(b,false);fail("We couldn't reach the RSVP just now. Please try again in a moment.")})});
+  $("#rv-back").addEventListener("click",function(){step("rv-find",12);$("#rv-name").focus()});
+  $("#rv-again").addEventListener("click",function(){step("rv-find",12);$("#rv-name").focus()});
+  $("#rv-reply").addEventListener("submit",function(e){e.preventDefault();
+    var names=party?party.people:[typed],yes=[],no=[],missing=false;
+    names.forEach(function(nm,i){var r=$("#rv-reply").querySelector('input[name="p'+i+'"]:checked');if(!r)missing=true;else(r.value==="yes"?yes:no).push(nm)});
+    if(missing){fail("Please choose accept or decline for each person.");return}
+    var att=yes.length?"yes":"no", count=party?yes.length:(yes.length?Math.max(1,Math.min(10,+$("#rv-count").value||1)):0);
+    var msg=$("#rv-msg").value; if(no.length&&yes.length)msg="Not attending: "+no.join(", ")+(msg?" | "+msg:"");
+    var body={partyId:party?party.id:"",name:party?party.name:typed,attending:att,people:yes,count:count,dietary:$("#rv-diet").value,message:msg,phone:$("#rv-phone").value,website:$("#rv-web").value,page:location.search.slice(0,100)};
+    var b=$("#rv-send");busy(b,true,"Sending…");
+    fetch(RSVP_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){busy(b,false);
+      if(!d||!d.ok){fail((d&&d.error)||"Something went wrong. Please try again.");return}
+      $("#rv-dt").textContent=att==="yes"?"Thank you!":"Thank you for letting us know";
+      $("#rv-dp").textContent=att==="yes"?"Your RSVP is saved: "+d.count+(d.count===1?" person":" people")+" attending. We can't wait to celebrate with you, insha'Allah.":"Your reply is saved. You will be missed, and we are grateful for your duas.";
+      step("rv-done",100);try{$("#rv-done").focus()}catch(x){}
+    }).catch(function(){busy(b,false);fail("We couldn't send your RSVP. Please try again in a moment.")})});
 })();
 
 /* ---- countdown to 4:30 pm AEDT (UTC+11), Friday 26 March 2027; reception ends 10 pm ---- */
