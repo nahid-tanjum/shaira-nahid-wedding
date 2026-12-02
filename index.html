@@ -555,6 +555,35 @@ html.t-palace .ev-place{font-size:clamp(17px,4.6vw,20px)}
 html.t-palace .ev-place b{font-size:21px}
 html.t-palace .ev-attire{font-size:19px}
 
+/* ---- bigger, wider text (his request 3 Dec: "small, too short") ---- */
+html.t-palace .lead{max-width:34ch;font-size:22px;line-height:1.5}
+html.t-palace .trans{max-width:32ch;font-size:18.5px}
+html.t-palace .bless{font-size:21px}
+html.t-palace .host{font-size:17.5px}
+html.t-palace .full{font-size:18px;letter-spacing:.2em}
+html.t-palace h2{font-size:17px;letter-spacing:.18em}
+html.t-palace .small{font-size:18.5px}
+html.t-palace .flow b{font-size:16.5px}
+html.t-palace .flow span{font-size:21px}
+html.t-palace .flow em{font-size:17.5px}
+html.t-palace .addr{font-size:21px}
+html.t-palace .venue{font-size:28px}
+html.t-palace .verse q{font-size:22px}
+html.t-palace .verse cite{font-size:17px}
+html.t-palace .date .s{font-size:16px}
+html.t-palace .count span{font-size:13px}
+html.t-palace .bigline{font-size:27px}
+html.t-palace .qa summary{font-size:20.5px}
+html.t-palace .qa p{font-size:18.5px;line-height:1.55}
+html.t-palace .tel{font-size:19px}
+html.t-palace .replay{font-size:16px}
+@media (max-width:899px){
+  html.t-palace #site{--inset:max(8px,calc(var(--imgw) * .1 - (var(--imgw) - 100vw) / 2))}
+  html.t-palace .folio{padding-left:16px;padding-right:16px}
+  html.t-palace .lead{max-width:100%}
+  html.t-palace .tabs a{font-size:11.5px;padding:9px 7px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
