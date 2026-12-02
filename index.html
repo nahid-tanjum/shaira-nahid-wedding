@@ -18,6 +18,8 @@
 <script>
 /* Old gallery links (#all, #d1 to #d7) now live on designs.html */
 (function(){var h=location.hash;if(/^#(all|d[1-7])$/.test(h))location.replace("designs.html"+h)})();
+/* colour theme: red (default), ivory or gold. ?theme= overrides */
+(function(){var DEFAULT_THEME="red",t=DEFAULT_THEME;try{t=new URLSearchParams(location.search).get("theme")||DEFAULT_THEME}catch(e){}if(t==="ivory"||t==="gold"||t==="blush")document.documentElement.classList.add("t-"+t,"t-light")})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +216,74 @@ p{margin:0}
   .card .cn{font-size:60px}
   .card .ce{font-size:14px}
 }
+
+/* ============ colour themes: ?theme=blush | gold | ivory (light themes share .t-light) ============ */
+html.t-light{color-scheme:light}
+html.t-light body{color:var(--txt)}
+html.t-light #opener{background:var(--op-bg)}
+html.t-light .flap i{background-image:repeating-linear-gradient(45deg,transparent 0 30px,var(--lat) 30px 31px),repeating-linear-gradient(-45deg,transparent 0 30px,var(--lat) 30px 31px)}
+html.t-light .flap.t i{background-color:var(--f1)}
+html.t-light .flap.b i{background-color:var(--f3)}
+html.t-light .flap.l i,html.t-light .flap.r i{background-color:var(--f2)}
+html.t-light .seam{background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px)),linear-gradient(to bottom left,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px))}
+html.t-light .border{border-color:var(--line);outline-color:var(--line2)}
+html.t-light .plate.top{background:radial-gradient(closest-side,var(--f1) 72%,transparent)}
+html.t-light .plate.bot{background:radial-gradient(closest-side,var(--f3) 0%,var(--f3) 55%,transparent 100%);opacity:.9}
+html.t-light .eyebrow,html.t-light .cover-date,html.t-light .guest span{color:var(--label)}
+html.t-light .cover-names,html.t-light .guest b{color:var(--accent);text-shadow:none}
+html.t-light .tapbtn,html.t-light .skip,html.t-light #music-btn,html.t-light #cue{background:var(--pill);color:var(--txt);border-color:var(--gold-dk)}
+html.t-light .seal b{background:var(--seal);color:#FFF4E8;box-shadow:0 10px 24px rgba(100,50,30,.32),inset 0 0 0 8px rgba(80,20,10,.2)}
+html.t-light .seal b::after{border-color:rgba(255,240,220,.45)}
+html.t-light .card .in{color:var(--accent)}
+html.t-light .door{background:repeating-linear-gradient(45deg,transparent 0 15px,var(--dlat) 15px 16px),repeating-linear-gradient(-45deg,transparent 0 15px,var(--dlat) 15px 16px),radial-gradient(circle,var(--dlat) 0 2px,transparent 3px) 0 0/22.6px 22.6px,var(--door);box-shadow:inset 0 0 0 7px var(--door2),inset 0 0 0 9px var(--gold-dk)}
+html.t-light .palace .frame{border-color:var(--gold-dk);box-shadow:0 0 0 6px var(--op-solid),0 0 0 8px var(--line),0 30px 80px rgba(80,50,10,.25)}
+html.t-light .bloom{background:var(--bloom)}
+html.t-light #site{background:var(--site-bg)}
+html.t-light .folio{background:var(--paper2);border-color:var(--line);box-shadow:0 0 0 6px var(--site-solid),0 0 0 7px var(--line2),0 30px 80px rgba(80,50,10,.16)}
+html.t-light .folio::before{border-color:var(--line2)}
+html.t-light h2,html.t-light .host,html.t-light .bless,html.t-light .with,html.t-light .flow b,html.t-light .flow em,html.t-light .verse cite,html.t-light .date .s,html.t-light .count span,html.t-light .replay,html.t-light .eyebrow{color:var(--label)}
+html.t-light .ar,html.t-light .orn,html.t-light .divider{color:var(--gold-dk)}
+html.t-light .divider b{background:var(--gold-dk)}
+html.t-light .divider i{background:linear-gradient(90deg,transparent,var(--gold-dk))}
+html.t-light .divider i:last-child{background:linear-gradient(90deg,var(--gold-dk),transparent)}
+html.t-light .lead,html.t-light .flow span,html.t-light .addr,html.t-light .verse q{color:var(--txt)}
+html.t-light .trans,html.t-light .small,html.t-light .full{color:var(--txt2)}
+html.t-light .dear,html.t-light .sign,html.t-light .venue,html.t-light .bigline,html.t-light .date .d,html.t-light .count b{color:var(--accent)}
+html.t-light .nm{background:linear-gradient(100deg,var(--nm1) 0%,var(--nm2) 35%,var(--nm3) 50%,var(--nm2) 65%,var(--nm1) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text}
+html.t-light .date .s{border-color:var(--gold-dk)}
+html.t-light .verse,html.t-light .count div{border-color:var(--line)}
+html.t-light .flow::before{background:var(--line)}
+html.t-light .flow .ico{background:var(--paper2);border-color:var(--gold-dk)}
+html.t-light .flow .ico svg *,html.t-light .manor path,html.t-light .manor rect,html.t-light .manor g{stroke:var(--gold-dk)}
+html.t-light .flow .ico svg circle[fill]{fill:var(--gold-dk)}
+html.t-light .btn{color:var(--txt);border-color:var(--gold-dk)}
+html.t-light .btn.solid{background:var(--btn);border-color:var(--btn-b);color:#FFF6EE}
+html.t-light #rsvp-call a{color:var(--accent)!important}
+@media (min-width:900px){
+  html.t-light #site::before,html.t-light #site::after{background-image:repeating-linear-gradient(45deg,transparent 0 30px,var(--lat) 30px 31px),repeating-linear-gradient(-45deg,transparent 0 30px,var(--lat) 30px 31px);border-color:var(--line2)}
+}
+/* blush: cream base, champagne gold, soft coffee-rose (from the sherwani reference) */
+html.t-blush{--op-bg:radial-gradient(ellipse at 50% 40%,#FDF6EE 0%,#EAD8C7 82%);--op-solid:#F1E4D6;--f1:#FAF1E8;--f2:#F3E4D8;--f3:#EEDCCD;--lat:rgba(190,118,104,.16);
+  --line:rgba(176,132,70,.8);--line2:rgba(176,132,70,.35);--label:#8E5A3C;--accent:#9C4239;--txt:#46281F;--txt2:#6E4C3E;--pill:rgba(255,250,244,.9);--gold-dk:#A07C3E;
+  --door:#F6E3D9;--door2:#EBCFC2;--dlat:rgba(184,112,96,.5);--site-bg:radial-gradient(ellipse at 50% 0%,#FBF3EA 0%,#EBDBCB 72%);--site-solid:#EFE2D4;--paper2:#FFFAF4;
+  --nm1:#8E352C;--nm2:#B2534A;--nm3:#D48B7B;--seal:radial-gradient(circle at 38% 34%,#F0BCAB 0%,#C6766A 45%,#8E3C33 100%);
+  --btn:linear-gradient(180deg,#BA6155,#98443A);--btn-b:#98443A;--bloom:radial-gradient(circle at 50% 50%,#FFF6EC 0%,#F3DDCF 45%,#DDB89E 100%)}
+html.t-blush,html.t-blush body{background:#EFE2D4}
+/* golden: champagne gold with coffee-red */
+html.t-gold{--op-bg:radial-gradient(ellipse at 50% 40%,#F1D896 0%,#C79B4B 82%);--op-solid:#CFA457;--f1:#E6C77F;--f2:#D7B263;--f3:#CBA255;--lat:rgba(255,248,225,.22);
+  --line:rgba(122,82,24,.7);--line2:rgba(122,82,24,.3);--label:#6E4220;--accent:#8E3B2C;--txt:#46241A;--txt2:#644030;--pill:rgba(250,236,200,.9);--gold-dk:#85591F;
+  --door:#E2C276;--door2:#C9A157;--dlat:rgba(122,82,24,.45);--site-bg:radial-gradient(ellipse at 50% 0%,#EBCF8E 0%,#C99E50 70%);--site-solid:#CFA557;--paper2:#F8EBCB;
+  --nm1:#7E3024;--nm2:#A24A38;--nm3:#C8735C;--seal:radial-gradient(circle at 38% 34%,#D07A64 0%,#A8473A 45%,#74291F 100%);
+  --btn:linear-gradient(180deg,#B0503F,#8E3B2C);--btn-b:#8E3B2C;--bloom:radial-gradient(circle at 50% 50%,#F6E3B4 0%,#E2C27E 45%,#B98E48 100%)}
+html.t-gold,html.t-gold body{background:#CFA557}
+/* off-white: ivory paper, antique gold, wine-red words */
+html.t-ivory{--op-bg:radial-gradient(ellipse at 50% 40%,#FFFCF5 0%,#EFE4D0 80%);--op-solid:#F4ECDD;--f1:#FBF6EC;--f2:#F4ECDD;--f3:#EEE3D0;--lat:rgba(168,132,62,.14);
+  --line:rgba(168,132,62,.75);--line2:rgba(168,132,62,.35);--label:#7E5E24;--accent:#7A1626;--txt:#3E2418;--txt2:#6A4E3C;--pill:rgba(255,251,243,.9);--gold-dk:#A07C38;
+  --door:#FBF5EA;--door2:#EFE4D0;--dlat:rgba(168,132,62,.55);--site-bg:radial-gradient(ellipse at 50% 0%,#FBF6EC 0%,#EFE4D2 70%);--site-solid:#F2E9DA;--paper2:#FFFCF6;
+  --nm1:#7A1626;--nm2:#9A2434;--nm3:#C25A4A;--seal:radial-gradient(circle at 38% 34%,#B23246 0%,#8E1B2A 45%,#5E0D19 100%);
+  --btn:linear-gradient(180deg,#9A2434,#7A1626);--btn-b:#7A1626;--bloom:radial-gradient(circle at 50% 50%,#FFF8EC 0%,#F2E2C2 45%,#D9B87E 100%)}
+html.t-ivory,html.t-ivory body{background:#F2E9DA}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
