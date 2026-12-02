@@ -579,6 +579,24 @@ html.t-palace .qa summary{font-size:20.5px}
 html.t-palace .qa p{font-size:18.5px;line-height:1.55}
 html.t-palace .tel{font-size:19px}
 html.t-palace .replay{font-size:16px}
+/* ---- gold light v2 (3 Dec): warm champagne light, rays through the doors, iris reveal (no washed-pink flash) ---- */
+@property --r{syntax:"<percentage>";inherits:false;initial-value:0%}
+.portal .rays{position:absolute;left:50%;top:52%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,250,236,.75) 0deg 4deg,rgba(255,250,236,0) 9deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,transparent 46%);mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,transparent 46%);
+  mix-blend-mode:screen;transition:opacity .7s ease}
+#opener.s4 .portal .rays{opacity:1;animation:rays 3s linear infinite}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(40deg)}}
+html.t-palace .palace .portal{background:radial-gradient(ellipse 70% 55% at 50% 52%,#FFFFFB 0%,#FFF3E5 18%,#F8DDA6 42%,#E7B96E 68%,#B98545 100%)}
+html.t-palace .palace .frame{transition:box-shadow .9s ease}
+html.t-palace #opener.s4 .palace .frame{box-shadow:0 0 0 6px #6E332C,0 0 0 8px rgba(243,206,137,.85),0 0 70px 18px rgba(243,206,137,.55),0 0 160px 50px rgba(231,185,110,.28)}
+html.t-palace .bloom{inset:-40%;border-radius:50%;background:radial-gradient(closest-side,#FFFFFB 0%,#FFF3E5 20%,#FBE2B0 42%,#EDC47E 66%,rgba(200,146,79,.9) 88%,rgba(142,90,46,0) 100%);transform:scale(.3);
+  transition:opacity .38s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.t-palace #opener.s5 .bloom{transform:scale(1.15)}
+#opener.iris{-webkit-mask-image:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 22%));mask-image:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 22%));
+  animation:iris .85s cubic-bezier(.55,0,.3,1) forwards}
+@keyframes iris{from{--r:0%}to{--r:130%}}
+#opener.gone .skip{opacity:0}
 /* ---- luxury pass (master brief, 3 Dec): readable labels, legible guest name, paper texture ---- */
 html.t-palace .eyebrow{font-size:14.5px}
 html.t-palace .cover-date{font-size:16.5px;letter-spacing:.18em}
@@ -612,7 +630,7 @@ html.t-palace .folio{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <body class="locked">
 
 <div id="opener" role="region" aria-label="Wedding invitation envelope">
-  <div class="palace" aria-hidden="true"><div class="frame"></div><div class="portal"><div class="door l"></div><div class="door r"></div></div></div>
+  <div class="palace" aria-hidden="true"><div class="frame"></div><div class="portal"><i class="rays"></i><div class="door l"></div><div class="door r"></div></div></div>
   <div class="pcover" aria-hidden="true"><div class="pstage" id="pstage"><img src="img/palace-couple.webp" alt="" fetchpriority="high"><div class="pmono" id="pmono">
     <div class="plaque"><i class="str l"></i><i class="str r"></i><div class="mono-l"><b>S</b><em>&amp;</em><b>N</b></div>
     </div>
@@ -851,7 +869,7 @@ var timers=[];
 function at(ms,fn){timers.push(setTimeout(fn,ms))}
 function finish(){
   timers.forEach(clearTimeout);timers=[];
-  opener.className="gone";opener.setAttribute("aria-hidden","true");
+  opener.className=opener.classList.contains("s1")?"gone s1":"gone";opener.setAttribute("aria-hidden","true");
   document.body.classList.remove("locked");
   site.removeAttribute("inert");
   try{$("#title").focus({preventScroll:true})}catch(e){}
@@ -868,8 +886,9 @@ function openInvite(){
   at(750,function(){opener.classList.add("s3")});
   at(2150,function(){opener.classList.add("sP")});
   at(2650,function(){opener.classList.add("s4")});
-  at(3450,function(){opener.classList.add("s5")});
-  at(3950,finish);
+  at(3350,function(){opener.classList.add("s5")});
+  at(3720,function(){opener.classList.add("iris")});
+  at(4550,finish);
 }
 function replay(){
   opened=false; window.scrollTo(0,0); hideCue();
