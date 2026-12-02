@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shaira and Nahid//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:shaira-nahid-reception-20270326@nahid-tanjum.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20270326T053000Z
+DTEND:20270326T110000Z
+SUMMARY:Shaira & Nahid · Wedding Reception
+LOCATION:Bramleigh Estate\, 420 Ringwood-Warrandyte Road\, Warrandyte
+  VIC 3113
+DESCRIPTION:Wedding reception of Shaira Afrida Oyshee and Nahid Tanjum. Rec
+ eption begins at 4:30 pm. Dress code: formal or traditional.
+URL:https://nahid-tanjum.github.io/shaira-nahid-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shaira & Nahid wedding reception tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
