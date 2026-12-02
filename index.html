@@ -375,7 +375,15 @@ html.t-palace .tabs{background:rgba(110,46,40,.9);border-color:rgba(246,221,176,
 html.t-palace #music-btn,html.t-palace .skip,html.t-palace #cue{background:rgba(110,46,40,.78);border-color:rgba(246,221,176,.7)}
 html.t-palace .field input,html.t-palace .field textarea{background:rgba(255,240,225,.08)}
 html.t-palace .flow .ico{background:#9C4C42}
-@media (min-width:900px){html.t-palace .folio{background:rgba(156,76,66,.96)}}
+@media (min-width:900px){
+  html.t-palace #pbg img{object-position:50% 0}
+  html.t-palace .folio{background:rgba(156,76,66,.97);max-width:none;width:calc(74vw + 4px);border-radius:0;padding:72px 7vw 64px;
+    box-shadow:inset 0 0 0 1px rgba(246,221,176,.55),inset 0 0 0 10px rgba(156,76,66,.0),inset 0 0 0 11px rgba(246,221,176,.35)}
+  html.t-palace .folio::before{inset:14px;border-radius:0}
+  html.t-palace .folio > section{max-width:680px;margin-left:auto;margin-right:auto}
+  html.t-palace #site{padding-left:0;padding-right:0}
+  html.t-palace .tabs{max-width:calc(74vw - 40px)}
+}
 
 /* ---- palace: stronger, more legible type ---- */
 html.t-palace .cover-top,html.t-palace .cover-bot{left:50%;right:auto;transform:translateX(-50%);width:min(92vw,460px);padding:0 22px}
