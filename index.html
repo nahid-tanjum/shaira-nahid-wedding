@@ -445,6 +445,40 @@ html.t-palace .eyebrow{letter-spacing:.26em;font-size:13px}
 .qa summary{gap:14px}
 .qa summary::after{flex:none}
 
+/* ---- palace phone round 2 (Gemini + ChatGPT) ---- */
+.pmono .plaque .str{width:4px;background:linear-gradient(180deg,rgba(233,204,138,0),#E9CC8A 25%,#C49A45)}
+.pmono b{-webkit-text-stroke:2px #E9C98E;paint-order:stroke fill}
+html.t-palace{--paper:#7A3A33}
+html.t-palace .folio{background:rgba(122,58,51,.96)}
+@media (min-width:900px){html.t-palace .folio{background:rgba(122,58,51,.97)}}
+html.t-palace h2,html.t-palace .bless,html.t-palace .with,html.t-palace .flow b,html.t-palace .flow em,html.t-palace .verse cite,html.t-palace .date .s,html.t-palace .count span,html.t-palace .ar,html.t-palace .host{color:#F0D082}
+html.t-palace .lead,html.t-palace .flow span,html.t-palace .addr,html.t-palace .verse q,html.t-palace .qa summary{color:#FFFDF9}
+html.t-palace .nm{background-image:linear-gradient(100deg,#E8C36B 0%,#FFE7A8 30%,#FFFBEA 45%,#FFE7A8 60%,#E8C36B 100%)}
+html.t-palace .flow em{font-size:16.5px}
+/* reveal: keep a dim, soft palace behind the card and doors */
+html.t-palace .pcover{z-index:2}
+html.t-palace .palace{z-index:3}
+html.t-palace #opener.s2 .pcover{opacity:1}
+html.t-palace .pcover::before{transition:filter .9s ease .4s}
+html.t-palace #opener.s2 .pcover::before{filter:blur(10px) brightness(.42)}
+html.t-palace #opener.s2 .pcover::after{opacity:0}
+@media (max-width:899px){
+  /* cover: lift the photo so the couple stays clear of the name panel */
+  html.t-palace .pstage{transform:translate(-50%,-58%)}
+  html.t-palace #opener.s2 .pstage{transform:translate(-50%,-58%) scale(1.9)}
+  html.t-palace .cover-names{font-size:clamp(42px,11.5vw,56px)}
+  html.t-palace .cover-top{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 158px);padding-top:44px}
+  html.t-palace .cover-top::before{height:calc(100% + 172px)}
+  html.t-palace .tapbtn{min-height:50px}
+  /* menu fits 390 px; fade hints at more */
+  html.t-palace .tabs{background:rgba(58,26,24,.92);border-color:rgba(232,195,107,.35);gap:0;justify-content:space-between;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  html.t-palace .tabs a{padding:9px 8px;font-size:11px;letter-spacing:.08em;min-height:44px;display:flex;align-items:center}
+  html.t-palace .tabs.end{-webkit-mask-image:none;mask-image:none}
+  html.t-palace #site{scroll-padding-top:70px}
+  html{scroll-padding-top:72px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
@@ -457,7 +491,6 @@ html.t-palace .eyebrow{letter-spacing:.26em;font-size:13px}
   <div class="palace" aria-hidden="true"><div class="frame"></div><div class="portal"><div class="door l"></div><div class="door r"></div></div></div>
   <div class="pcover" aria-hidden="true"><div class="pstage" id="pstage"><img src="img/palace-couple.webp" alt="" fetchpriority="high"><div class="pmono" id="pmono">
     <div class="plaque"><i class="str l"></i><i class="str r"></i><div class="mono-l"><b>S</b><em>&amp;</em><b>N</b></div>
-      <svg class="prose" style="left:-46px;top:-40px" width="120" height="120" viewBox="-60 -60 120 120"></svg><svg class="prose" style="left:18px;top:-58px" width="78" height="78" viewBox="-60 -60 120 120"></svg><svg class="prose" style="right:-30px;bottom:-34px" width="96" height="96" viewBox="-60 -60 120 120"></svg>
     </div>
   </div></div></div>
   <div class="env" aria-hidden="true">
@@ -489,7 +522,7 @@ html.t-palace .eyebrow{letter-spacing:.26em;font-size:13px}
 
 <div id="pbg" aria-hidden="true"><img src="img/palace-arch.webp" alt="" loading="lazy"></div>
 <main id="site" aria-label="Wedding invitation">
-  <nav class="tabs" aria-label="Sections"><a href="#top">Invitation</a><a href="#sec-date">Schedule</a><a href="#sec-venue">Venue</a><a href="#sec-rsvp">RSVP</a><a href="#sec-qa">Q &amp; A</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="#top">Invite</a><a href="#sec-date">Schedule</a><a href="#sec-venue">Venue</a><a href="#sec-rsvp">RSVP</a><a href="#sec-qa">Q &amp; A</a></nav>
   <article class="folio" id="top">
     <h1 class="sr" id="title" tabindex="-1">Wedding invitation: Shaira Afrida Oyshee and Nahid Tanjum, Friday 26 March 2027</h1>
     <section>
@@ -817,6 +850,9 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
     $("#cd-d").textContent=d;$("#cd-h").textContent=h;$("#cd-m").textContent=m}
   iv=setInterval(tick,30000);tick();
 })();
+
+/* ---- menu: drop the edge fade once scrolled to the end ---- */
+(function(){var t=document.querySelector(".tabs");if(!t)return;function f(){t.classList.toggle("end",t.scrollLeft+t.clientWidth>=t.scrollWidth-4)}t.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);f()})();
 
 /* ---- highlight the menu item for the section on screen ---- */
 (function(){
