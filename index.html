@@ -11,7 +11,9 @@
 <meta property="og:title" content="Shaira &amp; Nahid · Wedding Invitation">
 <meta property="og:description" content="Friday 26 March 2027 · Bramleigh Estate, Warrandyte · Tap to open your invitation">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://nahid-tanjum.github.io/shaira-nahid-wedding/cards/og-cover.jpg">
+<meta property="og:image" content="https://nahid-tanjum.github.io/shaira-nahid-wedding/cards/og-palace.jpg">
+<meta property="og:image:alt" content="Shaira &amp; Nahid wedding invitation, Friday 26 March 2027, Bramleigh Estate, Warrandyte">
+<meta name="twitter:image" content="https://nahid-tanjum.github.io/shaira-nahid-wedding/cards/og-palace.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -577,6 +579,23 @@ html.t-palace .qa summary{font-size:20.5px}
 html.t-palace .qa p{font-size:18.5px;line-height:1.55}
 html.t-palace .tel{font-size:19px}
 html.t-palace .replay{font-size:16px}
+/* ---- luxury pass (master brief, 3 Dec): readable labels, legible guest name, paper texture ---- */
+html.t-palace .eyebrow{font-size:14.5px}
+html.t-palace .cover-date{font-size:16.5px;letter-spacing:.18em}
+html.t-palace .guest span{font-size:14px}
+html.t-palace .guest b.long,html.t-palace .guest b.xlong{font-family:var(--serif,"Cormorant Garamond"),serif;font-style:italic;font-weight:600;font-size:25px;line-height:1.25;letter-spacing:.01em}
+html.t-palace .guest b.xlong{font-size:22px}
+html.t-palace .count span{font-size:14px;letter-spacing:.14em}
+html.t-palace .skip{font-size:14px}
+html.t-palace .qa p .tel,html.t-palace .tel{display:inline-flex;min-height:44px;vertical-align:middle;padding:0 4px}
+html.t-palace .folio{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 60% at 50% 0%,rgba(255,236,214,.10),transparent 60%)}
+@media (max-width:899px){
+  html.t-palace .tabs a{font-size:12px}
+}
+@media (max-width:345px){
+  html.t-palace .cover-date{font-size:14px;letter-spacing:.1em}
+  html.t-palace .eyebrow{font-size:12.5px;letter-spacing:.2em}
+}
 @media (max-width:899px){
   html.t-palace #site{--inset:max(8px,calc(var(--imgw) * .1 - (var(--imgw) - 100vw) / 2))}
   html.t-palace .folio{padding-left:16px;padding-right:16px}
@@ -811,7 +830,7 @@ var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").mat
 /* ---- guest name from the link (?to=Uncle+Rahim) ---- */
 (function(){
   var to="";
-  try{to=(new URLSearchParams(location.search).get("to")||"").replace(/\s+/g," ").trim().slice(0,60)}catch(e){}
+  try{to=(new URLSearchParams(location.search).get("to")||"").replace(/[<>{}\[\]\\`"]/g,"").replace(/\s+/g," ").trim().slice(0,60)}catch(e){}
   if(!to)return;
   var g=$("#guest"); g.textContent=to;
   if(to.length>34)g.classList.add("xlong");else if(to.length>20)g.classList.add("long");
@@ -893,8 +912,12 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
   var ov=$("#rsvp-ov"), steps=["rv-find","rv-reply","rv-done","rv-soon"], err=$("#rv-err"), prog=$("#rv-prog"), party=null, lastFocus=null;
   function step(id,p){steps.forEach(function(x){$("#"+x).hidden=x!==id});err.hidden=true;prog.style.width=(p||8)+"%";ov.scrollTop=0}
   function fail(m){err.textContent=m;err.hidden=false}
-  function busy(b,on){b.disabled=on;b.classList.toggle("busy",on)}
-  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;ov.hidden=false;document.body.classList.add("locked");$("#rv-miss").hidden=true;
+  function busy(b,on){b.disabled=on;b.classList.toggle("busy",on);
+    if(on){b.dataset.t=b.textContent;b.textContent="Please wait a moment…"}else if(b.dataset.t){b.textContent=b.dataset.t}}
+  /* wake the Google backend early so the name search answers quickly (a cold start takes ~10 s) */
+  var warmed=false;function warm(){if(warmed||!RSVP_API)return;warmed=true;try{fetch(RSVP_API).catch(function(){})}catch(x){}}
+  var tapEl=$("#tap");if(tapEl)tapEl.addEventListener("click",warm);
+  function open(e){warm();if(e)e.preventDefault();lastFocus=document.activeElement;ov.hidden=false;document.body.classList.add("locked");$("#rv-miss").hidden=true;
     step(RSVP_API?"rv-find":"rv-soon",RSVP_API?8:100);
     setTimeout(function(){var f=ov.querySelector(".rv-step:not([hidden]) input");if(f)f.focus()},60)}
   function close(){ov.hidden=true;document.body.classList.remove("locked");if(lastFocus)try{lastFocus.focus()}catch(x){}}
