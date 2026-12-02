@@ -532,6 +532,20 @@ html.t-palace .door{background:repeating-linear-gradient(45deg,transparent 0 22p
 .rv-pills input:checked+span{background:#6E332C;border-color:#6E332C;color:#FFF6EE}
 .rv-pills input:focus-visible+span{outline:2px solid #6E332C;outline-offset:2px}
 
+/* ---- lighter panel + highlighted event card (his request 3 Dec) ---- */
+html.t-palace{--paper:#A65A4F}
+html.t-palace .folio{background:rgba(166,90,79,.95)}
+@media (min-width:900px){html.t-palace .folio{background:rgba(166,90,79,.96)}}
+html.t-palace .flow .ico{background:#A65A4F}
+html.t-palace .event{background:linear-gradient(180deg,#FFF9F1,#FBEFE2);border:2px solid #D9B266;border-radius:16px;
+  box-shadow:inset 0 0 0 5px #FFF9F1,inset 0 0 0 6px rgba(184,145,79,.55),0 14px 34px rgba(60,20,14,.28);padding:26px 20px;text-shadow:none}
+html.t-palace .ev-kind{color:#9C4239;font-size:15.5px}
+html.t-palace .ev-date{color:#4A2218;font-size:24px}
+html.t-palace .ev-time{color:#4A2218;font-weight:600}
+html.t-palace .ev-place{color:#5A3A2C}
+html.t-palace .ev-place b{color:#7A3A33}
+html.t-palace .ev-attire{color:#9C4239;font-weight:600}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
