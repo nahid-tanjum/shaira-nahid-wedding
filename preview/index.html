@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shaira &amp; Nahid · Wedding Invitation</title>
 <meta name="robots" content="noindex">
@@ -710,7 +710,7 @@ html.t-palace .guest b{-webkit-line-clamp:3;overflow-wrap:break-word;hyphens:man
   <button class="seal" id="seal" type="button" aria-label="Open the invitation"><b><span class="mono">S<i>&amp;</i>N</span></b></button>
   <div class="cover-bot">
     <button class="tapbtn" id="tap" type="button">Tap to open</button>
-    <div class="guest"><span>Exclusively for</span><b id="guest">Our Honoured Guests</b></div>
+    <div class="guest"><span>With love, for</span><b id="guest">Our Family &amp; Friends</b></div>
   </div>
   <div class="bloom" aria-hidden="true"></div>
   <button class="skip" id="skip" type="button">Skip</button>
@@ -725,7 +725,6 @@ html.t-palace .guest b{-webkit-line-clamp:3;overflow-wrap:break-word;hyphens:man
       <div class="ar" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
       <p class="trans">In the name of Allah, the Most Gracious, the Most Merciful</p>
       <div class="orn" data-motif="rosette" data-size="96" aria-hidden="true"></div>
-      <p class="dear" id="dear" hidden></p>
       <p class="bless">With the blessings of Allah,</p>
       <p class="host"><span>Mr. Kamrul Hasan Shayok</span><br><span>&amp; Mrs. Mowsumi Akter Alo</span></p>
       <p class="lead">joyfully request the honour of your presence at the wedding reception of their beloved daughter</p>
@@ -903,17 +902,6 @@ var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").mat
 /* ---- sparks (24, evenly spread) ---- */
 (function(){var h="";for(var k=0;k<24;k++){var a=k/24*Math.PI*2,r=120+(k%3)*40;h+='<i class="spark" style="--x:'+Math.round(r*Math.cos(a))+'px;--y:'+Math.round(r*Math.sin(a))+'px;animation-delay:'+(0.12+(k%4)*.03).toFixed(2)+'s"></i>'}$("#sparks").innerHTML=h})();
 
-/* ---- guest name from the link (?to=Uncle+Rahim) ---- */
-(function(){
-  var to="";
-  try{to=(new URLSearchParams(location.search).get("to")||"").replace(/[<>{}\[\]\\`"]/g,"").replace(/\s+/g," ").trim().slice(0,60)}catch(e){}
-  if(!to)return;
-  var g=$("#guest"); g.textContent=to;
-  if(to.length>34)g.classList.add("xlong");else if(to.length>20)g.classList.add("long");
-  var d=$("#dear"); d.textContent="Dear "+to+","; d.hidden=false; if(to.length>18)d.classList.add("long");
-  document.title="For "+to+" · Shaira & Nahid";
-})();
-
 /* ---- music ---- */
 var wantMusic=true, opened=false;
 function setLabel(){var on=opened?!music.paused:wantMusic;$("#music-label").textContent=on?"Music on":"Music off";mbtn.setAttribute("aria-pressed",on?"true":"false");mbtn.setAttribute("aria-label",on?"Turn music off":"Turn music on")}
@@ -1070,7 +1058,7 @@ window.addEventListener("scroll",function(){if(window.scrollY>20)hideCue()},{pas
   Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
 })();
 
-/* ---- menu taps: scroll to the section (smooth unless reduced motion), keep ?to= and don't stack history ---- */
+/* ---- menu taps: scroll to the section (smooth unless reduced motion), don't stack history ---- */
 (function(){
   [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.addEventListener("click",function(e){
     var id=a.getAttribute("href"),t=document.querySelector(id);if(!t)return;e.preventDefault();
