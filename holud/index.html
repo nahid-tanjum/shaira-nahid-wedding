@@ -8,7 +8,7 @@
 <meta name="description" content="Gaye Holud of Shaira and Nahid · Thursday 25 March 2027, 5:00 pm · Club Redstone, Sunbury">
 <meta name="theme-color" content="#FCEBB4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23F2B705%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%237A1420%22 font-family=%22serif%22%3ES%26N%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="holud-scene.webp" fetchpriority="high">
+<link rel="preload" as="image" href="holud-carnival.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Galada&family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 :root{
   --leaf:#5E7450; --leaf-dk:#465A3C;
   --holud:#F2B705; --holud-lt:#FBD54A; --holud-dk:#C98A00; --marigold:#F08A00;
-  --red:#8A4712; --red-dk:#6A340A;
+  --red:#9A1F4C; --red-dk:#74123A;
   --ivory:#FFF8E6; --ivory-2:#FBEBC2; --ink:#3A2410;
   --script:"Great Vibes","Snell Roundhand",cursive;
   --bangla:"Galada","Noto Serif Bengali","Kohinoor Bangla","Bangla Sangam MN",serif;
@@ -188,6 +188,33 @@ footer .fam{color:var(--holud-dk);margin-top:10px}
 .rv.d4{transition-delay:.9s}.rv.d5{transition-delay:1.5s}
 .hero .rv.d1{transition-delay:.35s}.hero .rv.d2{transition-delay:.7s}.hero .rv.d3{transition-delay:1.05s}.hero .rv.d4{transition-delay:1.3s}
 .itext{color:#7A4A0C}.itext .bn{color:#B9770B}.itext .tap{color:#6B430C;font-size:.82rem}
+/* opening: four painted parasols that slide away */
+#intro{background:none}
+body.locked main{transform:none;opacity:1}
+.pars{position:absolute;inset:0;left:50%;width:min(100vw,var(--col));transform:translateX(-50%)}
+.par{position:absolute;width:122%;max-width:none;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 14px 22px rgba(60,30,0,.35));
+  transform:translate(-50%,-50%) rotate(var(--r));transition:transform 2.1s cubic-bezier(.65,0,.2,1) var(--d,0s)}
+.p1{left:14%;top:22%;--r:-12deg}.p2{left:88%;top:27%;--r:20deg;--d:.12s;filter:hue-rotate(-24deg) saturate(1.15) drop-shadow(0 14px 22px rgba(60,30,0,.35))}
+.p3{left:10%;top:76%;--r:32deg;--d:.2s;filter:hue-rotate(-24deg) saturate(1.15) drop-shadow(0 14px 22px rgba(60,30,0,.35))}.p4{left:86%;top:79%;--r:-26deg;--d:.06s}
+#intro.open .p1,#intro.open .p3{transform:translate(calc(-50% - 135vw),-50%) rotate(-150deg)}
+#intro.open .p2,#intro.open .p4{transform:translate(calc(-50% + 135vw),-50%) rotate(170deg)}
+.tapme{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 30px 15px;border-radius:999px;
+  background:rgba(255,250,236,.94);border:1px solid rgba(185,119,11,.55);box-shadow:0 10px 26px rgba(60,30,0,.35);transition:opacity .45s;white-space:nowrap}
+.tapme .s{font-family:var(--script);font-size:2rem;line-height:1;color:var(--red)}
+.tapme .t{font-family:var(--caps);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:#6B430C;animation:pulse 2.2s ease-in-out infinite}
+#intro.open .tapme{opacity:0}
+.tapme:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+/* carnival scene: details sit on the open blue sky */
+.hero{background:#BFE0F5 url(holud-carnival.webp) center bottom/cover no-repeat}
+.h-top{top:6%;height:27%;justify-content:center;padding-top:0;color:#5E1B38;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
+.h-title{font-size:min(13vw,6.4svh,3.7rem);color:#A01F50}
+.h-names{font-size:min(9.6vw,4.6svh,2.7rem);color:#7A1A40;margin-top:0}
+.h-names i{color:#D0760A}
+.h-date{margin-top:.8svh;font-size:min(3.4vw,1.7svh,.9rem)}
+.h-date b{font-size:min(8.2vw,4svh,2.3rem);color:#A01F50;border-color:rgba(122,26,64,.5)}
+.h-day{margin-top:.7svh;font-size:min(3.2vw,1.65svh,.85rem)}
+.h-venue{margin-top:.2svh;font-size:min(4.3vw,2.2svh,1.12rem)}
+.hero .scroll-cue{color:#74123A;border-color:rgba(154,31,76,.4)}
 @media (max-width:360px){.hero .names .script{font-size:2.8rem}.chapter .head h2{font-size:2.9rem}.datebox .day{font-size:3rem}.datebox .side{min-width:66px;letter-spacing:.16em}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -195,20 +222,11 @@ footer .fam{color:var(--holud-dk);margin-top:10px}
 <body class="locked">
 
 <div id="intro" role="dialog" aria-label="You have an invitation">
-  <div class="door l"></div><div class="door r"></div>
-  <div class="itext t"><p class="caps">You have an invitation</p><span class="bn" lang="bn">গায়ে হলুদ</span></div>
-  <button class="knot" id="env" aria-label="Open the invitation">
-    <svg viewBox="0 0 230 190" aria-hidden="true">
-      <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D27A"/><stop offset=".5" stop-color="#D9A93A"/><stop offset="1" stop-color="#B98722"/></linearGradient></defs>
-      <path d="M100 82 L62 186 L88 170 L106 188 L118 86Z" fill="url(#rb)" stroke="#B37E00" stroke-width="1"/>
-      <path d="M130 82 L168 186 L142 170 L124 188 L112 86Z" fill="url(#rb)" stroke="#B37E00" stroke-width="1"/>
-      <path d="M112 72 C80 20 14 22 10 62 C6 104 76 110 112 76Z" fill="url(#rb)" stroke="#B37E00" stroke-width="1"/>
-      <path d="M118 72 C150 20 216 22 220 62 C224 104 154 110 118 76Z" fill="url(#rb)" stroke="#B37E00" stroke-width="1"/>
-      <path d="M100 70 C70 46 36 48 30 64 M130 70 C160 46 194 48 200 64" fill="none" stroke="#B37E00" stroke-width="1.2" opacity=".6"/>
-    </svg>
-    <span class="seal">S&amp;N</span>
-  </button>
-  <div class="itext b"><p class="guest">for our dearest guests</p><p class="caps tap">Tap to open</p></div>
+  <div class="pars" aria-hidden="true">
+    <img class="par p1" src="parasol.webp" alt=""><img class="par p2" src="parasol.webp" alt="">
+    <img class="par p3" src="parasol.webp" alt=""><img class="par p4" src="parasol.webp" alt="">
+  </div>
+  <button class="tapme" id="env" aria-label="Open the invitation"><span class="s">Shaira &amp; Nahid</span><span class="t">Tap to open</span></button>
 </div>
 
 <div id="petals" aria-hidden="true"></div>
