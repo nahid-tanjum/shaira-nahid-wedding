@@ -83,7 +83,7 @@ main{position:relative;max-width:var(--col);margin:0 auto;background:var(--ivory
 
 /* hero */
 .hero{position:relative;min-height:100svh;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;
-  padding:176px 20px 34px;background:radial-gradient(110% 60% at 50% 34%,#fffdf2 0%,var(--ivory) 45%,var(--ivory-2) 100%)}
+  padding:0 0 34px;background:radial-gradient(110% 60% at 50% 34%,#fffdf2 0%,var(--ivory) 45%,var(--ivory-2) 100%)}
 .drape{position:absolute;top:0;left:0;width:100%;height:170px;pointer-events:none}
 .garlands{position:absolute;top:0;left:0;right:0;height:120px;pointer-events:none}
 .garland{position:absolute;top:-4px;display:flex;flex-direction:column;align-items:center;gap:2px;transform-origin:top;animation:sway 6s ease-in-out infinite}
@@ -91,7 +91,16 @@ main{position:relative;max-width:var(--col);margin:0 auto;background:var(--ivory
 .garland b:nth-child(even){background:radial-gradient(circle at 35% 35%,#fff2a8,var(--holud) 62%,var(--holud-dk))}
 .garland b:last-child{width:17px;height:17px;background:radial-gradient(circle at 35% 35%,#c9505b,var(--red) 65%,var(--red-dk))}
 @keyframes sway{50%{transform:rotate(2deg)}}
-.hero .together{color:var(--holud-dk);margin-top:6px}
+.hero>*:not(.scene){margin-left:20px;margin-right:20px}
+.scene{position:relative;width:100%;margin:0;container-type:inline-size;overflow:hidden}
+.scene img{display:block;width:100%;height:auto}
+.scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(180deg,rgba(255,248,230,0),var(--ivory))}
+.scene .on{position:absolute;left:51%;top:42.6%;width:24.5%;text-align:center;color:#F6DC84;line-height:1;text-shadow:0 1px 1px rgba(60,35,0,.9),0 0 6px rgba(20,40,10,.55)}
+.scene .on span{display:block}
+.scene .on .n{font-family:var(--script);font-size:7.2vw;font-size:7.2cqw}
+.scene .on .a{font-family:var(--script);font-size:3.6vw;font-size:3.6cqw;margin:-.4cqw 0}
+.scene .on .bn{font-family:var(--bangla);font-size:4.5vw;font-size:4.5cqw;margin-top:1.4cqw}
+.hero .together{color:var(--holud-dk);margin-top:18px}
 .kula{width:min(330px,84vw);margin:18px auto 0;display:block;filter:drop-shadow(0 18px 22px rgba(90,50,0,.28))}
 .hero .names{margin-top:18px;color:var(--red)}
 .hero .names .script{font-size:clamp(3.1rem,15vw,4rem)}
@@ -186,69 +195,13 @@ footer .fam{color:var(--holud-dk);margin-top:10px}
 
 <main id="top">
   <header class="hero">
-    <svg class="drape" viewBox="0 0 480 190" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="dr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBD54A"/><stop offset=".55" stop-color="#F2B705"/><stop offset="1" stop-color="#D99A00"/></linearGradient>
-      <linearGradient id="dr2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F0B000"/></linearGradient></defs>
-      <path d="M0 0H250C200 70 90 140 0 188Z" fill="url(#dr)"/><path d="M0 0H160C120 60 50 110 0 140Z" fill="url(#dr2)" opacity=".85"/>
-      <path d="M480 0H230C280 70 390 140 480 188Z" fill="url(#dr)"/><path d="M480 0H320C360 60 430 110 480 140Z" fill="url(#dr2)" opacity=".85"/>
-      <path d="M0 0H480V16C400 40 80 40 0 16Z" fill="#E3A300"/>
-    </svg>
-    <div class="garlands" id="garlands" aria-hidden="true"></div>
-    <p class="caps together rv">Together with our families</p>
-
-    <!-- HOLUD TRAY: own drawing in the style of the family's reference photo (green drape with the names). -->
-    <svg class="kula rv d1" viewBox="0 0 400 410" role="img" aria-label="A decorated holud tray. The green drape reads Shaira and Nahid, Gaye Holud">
-      <defs>
-        <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E8E4A"/><stop offset=".5" stop-color="#2A6E38"/><stop offset="1" stop-color="#174A25"/></linearGradient>
-        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D76B"/><stop offset=".5" stop-color="#C9962A"/><stop offset="1" stop-color="#9A6E12"/></linearGradient>
-        <linearGradient id="ylw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD83A"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
-        <g id="rs"><circle r="17"/><path d="M-9 2C-8 -9 8 -10 9 1C10 9 -4 10 -4 2C-4 -3 4 -3 3 2" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.6" stroke-linecap="round"/><path d="M-15 -4C-10 -16 10 -16 15 -4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></g>
-        <g id="lf"><path d="M0 0C10 -12 28 -12 38 0C28 12 10 12 0 0Z" fill="#2E6B3B"/><path d="M2 0H36" stroke="#174A25" stroke-width="1.2"/></g>
-      </defs>
-      <!-- tray -->
-      <path d="M46 296H354L386 350H14Z" fill="url(#ylw)"/>
-      <path d="M46 296H354L386 350H14Z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="12" y="350" width="376" height="30" rx="3" fill="url(#gold)"/>
-      <path d="M12 358H388M12 372H388" stroke="#7A560C" stroke-width="1" opacity=".5"/>
-      <circle cx="24" cy="392" r="7" fill="#C2185B"/><circle cx="24" cy="381" r="3" fill="#F6D76B"/><circle cx="40" cy="392" r="7" fill="#1F7A3A"/><circle cx="40" cy="381" r="3" fill="#F6D76B"/><circle cx="56" cy="392" r="7" fill="#1E4FA3"/><circle cx="56" cy="381" r="3" fill="#F6D76B"/><circle cx="72" cy="392" r="7" fill="#F2B705"/><circle cx="72" cy="381" r="3" fill="#F6D76B"/><circle cx="88" cy="392" r="7" fill="#D84315"/><circle cx="88" cy="381" r="3" fill="#F6D76B"/><circle cx="104" cy="392" r="7" fill="#C2185B"/><circle cx="104" cy="381" r="3" fill="#F6D76B"/><circle cx="120" cy="392" r="7" fill="#1F7A3A"/><circle cx="120" cy="381" r="3" fill="#F6D76B"/><circle cx="136" cy="392" r="7" fill="#1E4FA3"/><circle cx="136" cy="381" r="3" fill="#F6D76B"/><circle cx="152" cy="392" r="7" fill="#F2B705"/><circle cx="152" cy="381" r="3" fill="#F6D76B"/><circle cx="168" cy="392" r="7" fill="#D84315"/><circle cx="168" cy="381" r="3" fill="#F6D76B"/><circle cx="184" cy="392" r="7" fill="#C2185B"/><circle cx="184" cy="381" r="3" fill="#F6D76B"/><circle cx="200" cy="392" r="7" fill="#1F7A3A"/><circle cx="200" cy="381" r="3" fill="#F6D76B"/><circle cx="216" cy="392" r="7" fill="#1E4FA3"/><circle cx="216" cy="381" r="3" fill="#F6D76B"/><circle cx="232" cy="392" r="7" fill="#F2B705"/><circle cx="232" cy="381" r="3" fill="#F6D76B"/><circle cx="248" cy="392" r="7" fill="#D84315"/><circle cx="248" cy="381" r="3" fill="#F6D76B"/><circle cx="264" cy="392" r="7" fill="#C2185B"/><circle cx="264" cy="381" r="3" fill="#F6D76B"/><circle cx="280" cy="392" r="7" fill="#1F7A3A"/><circle cx="280" cy="381" r="3" fill="#F6D76B"/><circle cx="296" cy="392" r="7" fill="#1E4FA3"/><circle cx="296" cy="381" r="3" fill="#F6D76B"/><circle cx="312" cy="392" r="7" fill="#F2B705"/><circle cx="312" cy="381" r="3" fill="#F6D76B"/><circle cx="328" cy="392" r="7" fill="#D84315"/><circle cx="328" cy="381" r="3" fill="#F6D76B"/><circle cx="344" cy="392" r="7" fill="#C2185B"/><circle cx="344" cy="381" r="3" fill="#F6D76B"/><circle cx="360" cy="392" r="7" fill="#1F7A3A"/><circle cx="360" cy="381" r="3" fill="#F6D76B"/><circle cx="376" cy="392" r="7" fill="#1E4FA3"/><circle cx="376" cy="381" r="3" fill="#F6D76B"/>
-      <!-- frame: post and beam -->
-      <rect x="64" y="112" width="9" height="190" fill="url(#gold)"/>
-      <rect x="64" y="112" width="120" height="8" fill="url(#gold)"/>
-      <circle cx="112" cy="128" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="140" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="152" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="164" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="176" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="188" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="128" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="140" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="152" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="164" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="176" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="188" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="200" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="212" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="224" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="128" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="140" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="152" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="164" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="176" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/>
-      <!-- green drape with the names -->
-      <path d="M176 92H366V300H176Z" fill="url(#gd)"/>
-      <path d="M176 92C230 150 300 250 366 300H176Z" fill="#fff" opacity=".06"/>
-      <g fill="none" stroke="#0E3A1B" stroke-opacity=".35" stroke-width="2"><path d="M196 92C214 170 280 262 366 288"/><path d="M226 92C246 150 300 228 366 256"/><path d="M262 92C282 136 324 190 366 214"/><path d="M300 92C318 122 344 152 366 168"/></g>
-      <path d="M176 92H366V300H176Z" fill="none" stroke="url(#gold)" stroke-width="6"/>
-      <path d="M184 100H358V292H184Z" fill="none" stroke="#F6D76B" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round"/>
-      <g text-anchor="middle" fill="#F8DD7A" stroke="#7A560C" stroke-width=".5" paint-order="stroke">
-        <text x="271" y="152" font-family="'Great Vibes',cursive" font-size="47">Shaira</text>
-        <text x="271" y="180" font-family="'Great Vibes',cursive" font-size="26">&amp;</text>
-        <text x="271" y="220" font-family="'Great Vibes',cursive" font-size="47">Nahid</text>
-        <text x="271" y="270" font-family="Galada,'Noto Serif Bengali','Kohinoor Bangla',serif" font-size="33" lang="bn">গায়ে হলুদ</text>
-      </g>
-      <path d="M214 236H250M292 236H328" stroke="#F6D76B" stroke-width="1.2"/><rect x="266" y="231" width="10" height="10" transform="rotate(45 271 236)" fill="#F2B705"/>
-      <!-- flowers on the corner of the frame -->
-      <use href="#lf" transform="translate(70 232) rotate(100) scale(1.2)"/><use href="#lf" transform="translate(150 96) rotate(-12)"/><use href="#lf" transform="translate(40 150) rotate(200)"/>
-      <use href="#rs" transform="translate(74 206) scale(.8)" fill="#D95C8A"/>
-      <use href="#rs" transform="translate(60 170) scale(1.25)" fill="#FFF1C4"/>
-      <use href="#rs" transform="translate(86 132) scale(1.05)" fill="#F2B705"/>
-      <use href="#rs" transform="translate(58 122) scale(.8)" fill="#7DB04A"/>
-      <use href="#rs" transform="translate(122 104) scale(1.3)" fill="#FFE9A6"/>
-      <use href="#rs" transform="translate(160 100) scale(.85)" fill="#D95C8A"/>
-      <use href="#rs" transform="translate(186 94) scale(.7)" fill="#F08A00"/>
-      <use href="#rs" transform="translate(96 164) scale(.6)" fill="#F08A00"/>
-      <!-- holud bowl and flowers on the tray -->
-      <ellipse cx="150" cy="326" rx="58" ry="13" fill="#000" opacity=".12"/>
-      <path d="M96 308C100 340 200 340 204 308Z" fill="#1F6B34"/>
-      <ellipse cx="150" cy="308" rx="54" ry="11" fill="#FFC400" stroke="url(#gold)" stroke-width="4"/>
-      <path d="M118 306C130 296 170 296 182 306" fill="#FFDA4A"/>
-      <use href="#lf" transform="translate(262 332) rotate(190)"/><use href="#lf" transform="translate(330 318) rotate(-30)"/>
-      <use href="#rs" transform="translate(300 322) scale(1.1)" fill="#B7CF4A"/>
-      <use href="#rs" transform="translate(336 334) scale(.8)" fill="#FFE9A6"/>
-      <use href="#rs" transform="translate(270 338) scale(.7)" fill="#D95C8A"/>
-    </svg>
-
+    <div class="garlands" id="garlands" hidden></div>
+    <!-- The family's holud tray photo. The other name on the green drape was painted out and ours set over it. -->
+    <figure class="scene rv">
+      <img src="holud-tray.webp" width="1140" height="1505" alt="A decorated holud tray with flowers; the green drape reads Shaira and Nahid, Gaye Holud" fetchpriority="high">
+      <figcaption class="on" aria-hidden="true"><span class="n">Shaira</span><span class="a">&amp;</span><span class="n">Nahid</span><span class="bn" lang="bn">গায়ে হলুদ</span></figcaption>
+    </figure>
+    <p class="caps together rv d1">Together with our families</p>
     <h1 class="names rv d2"><span class="script">Shaira</span><span class="amp">&amp;</span><span class="script">Nahid</span></h1>
     <p class="invite rv d3">invite you to celebrate their Gaye Holud</p>
     <p class="when rv d3"><span>Thursday, 25 March 2027</span><i></i><span>5:00 pm</span><i></i><span>Club Redstone, Sunbury</span></p>
