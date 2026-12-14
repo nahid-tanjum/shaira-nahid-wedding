@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaira &amp; Nahid · Gaye Holud</title>
+<meta name="description" content="Gaye Holud of Shaira and Nahid · Thursday 25 March 2027, 5:00 pm · Club Redstone, Sunbury">
+<meta name="theme-color" content="#1F4A2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23F2B705%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%237A1420%22 font-family=%22serif%22%3ES%26N%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#1F4A2C; --leaf-dk:#12301B;
+  --holud:#F2B705; --holud-lt:#FBD54A; --holud-dk:#C98A00; --marigold:#F08A00;
+  --red:#8E1B2A; --red-dk:#6E0F1E;
+  --ivory:#FFF8E6; --ivory-2:#FBEBC2; --ink:#3A2410;
+  --script:"Great Vibes","Snell Roundhand",cursive;
+  --bangla:"Galada","Noto Serif Bengali","Kohinoor Bangla","Bangla Sangam MN",serif;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --caps:"Marcellus","EB Garamond",Georgia,serif;
+  --col:480px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);line-height:1.5;overflow-x:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#fdf0c4 0%,#f3dc98 60%,#e6c56e 100%) fixed}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.caps{font-family:var(--caps);letter-spacing:.3em;text-transform:uppercase;font-size:.7rem}
+.script{font-family:var(--script);font-weight:400;line-height:1}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto;color:var(--holud-dk)}
+.divider:before,.divider:after{content:"";height:1px;width:52px;background:currentColor;opacity:.55}
+.divider i{width:7px;height:7px;background:var(--marigold);transform:rotate(45deg);display:block}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}
+main{transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity 1.2s ease}
+body.locked main{transform:scale(.97);opacity:.6}
+
+/* petals */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.petal{position:absolute;top:-30px;width:10px;height:13px;border-radius:70% 0 70% 0;opacity:.8;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+
+/* envelope */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+  background:radial-gradient(90% 70% at 50% 40%,#2c6a3d 0%,var(--leaf) 60%,var(--leaf-dk) 100%);
+  color:var(--holud-lt);transition:opacity 1.1s ease,visibility 1.1s;text-align:center;padding:24px}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .top{margin-bottom:34px;opacity:.9}
+#intro .guest{font-style:italic;font-size:1.08rem;color:var(--ivory-2);margin-top:28px}
+#intro .tap{margin-top:14px;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.env{position:relative;width:min(300px,78vw);aspect-ratio:1.5;perspective:900px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+.env .back{position:absolute;inset:0;background:var(--holud-dk);border-radius:6px}
+.env .letter{position:absolute;left:7%;right:7%;top:6%;bottom:6%;background:var(--ivory);border-radius:3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);
+  transition:transform 1.1s cubic-bezier(.5,0,.2,1) .55s;z-index:1}
+.env .letter .bn{font-family:var(--bangla);font-size:2rem;line-height:1.2}
+.env .letter .caps{font-size:.5rem;color:var(--holud-dk)}
+.env .bottom{position:absolute;inset:0;z-index:2;border-radius:6px;
+  background:linear-gradient(115deg,#f6c21c 0%,var(--holud) 49.8%,#e3a700 50.2%,#d79c00 100%);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .bottom:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.14));clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;transform-origin:top;
+  background:linear-gradient(180deg,var(--holud-lt),#e6ab00);clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s;border-radius:6px 6px 0 0}
+.env .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:4;width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b3323f,var(--red) 50%,var(--red-dk) 100%);
+  box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,255,255,.1),inset 0 0 0 7px rgba(110,15,30,.55);
+  display:flex;align-items:center;justify-content:center;font-family:var(--script);color:var(--holud-lt);font-size:1.45rem;transition:opacity .4s,transform .5s}
+.env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .letter{transform:translateY(-58%);z-index:3;transition:transform 1.1s cubic-bezier(.5,0,.2,1) .55s,z-index 0s .9s}
+
+/* column */
+main{position:relative;max-width:var(--col);margin:0 auto;background:var(--ivory);min-height:100vh;
+  box-shadow:0 0 60px rgba(90,60,0,.2),0 0 0 1px rgba(201,138,0,.18)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;
+  padding:74px 20px 34px;background:radial-gradient(110% 60% at 50% 34%,#fffdf2 0%,var(--ivory) 45%,var(--ivory-2) 100%)}
+.garlands{position:absolute;top:0;left:0;right:0;height:120px;pointer-events:none}
+.garland{position:absolute;top:-4px;display:flex;flex-direction:column;align-items:center;gap:2px;transform-origin:top;animation:sway 6s ease-in-out infinite}
+.garland b{display:block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd76a,var(--marigold) 62%,#c96400)}
+.garland b:nth-child(even){background:radial-gradient(circle at 35% 35%,#fff2a8,var(--holud) 62%,var(--holud-dk))}
+.garland b:last-child{width:17px;height:17px;background:radial-gradient(circle at 35% 35%,#c9505b,var(--red) 65%,var(--red-dk))}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.hero .together{color:var(--holud-dk);margin-top:6px}
+.kula{width:min(330px,84vw);margin:18px auto 0;display:block;filter:drop-shadow(0 18px 22px rgba(90,50,0,.28))}
+.hero .names{margin-top:18px;color:var(--red)}
+.hero .names .script{font-size:clamp(3.1rem,15vw,4rem)}
+.hero .names .amp{font-family:var(--script);font-size:1.9rem;color:var(--holud-dk);margin:0 6px}
+.hero .invite{font-style:italic;font-size:1.18rem;color:#5a3a12;margin-top:10px}
+.scroll-cue{margin-top:auto;padding-top:26px;color:var(--holud-dk);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue span{width:1px;height:30px;background:currentColor;opacity:.6}
+
+/* details */
+.chapter{position:relative;padding:54px 14px 60px;text-align:center;
+  background-color:var(--ivory-2);
+  background-image:linear-gradient(45deg,transparent 48.6%,rgba(201,138,0,.14) 49.5%,rgba(201,138,0,.14) 50.5%,transparent 51.4%),
+   linear-gradient(-45deg,transparent 48.6%,rgba(201,138,0,.14) 49.5%,rgba(201,138,0,.14) 50.5%,transparent 51.4%);
+  background-size:34px 34px}
+.chapter .head .caps{color:var(--holud-dk)}
+.chapter .head h2{font-family:var(--script);font-weight:400;font-size:3.3rem;color:var(--red);line-height:1.1;margin-top:6px}
+.chapter .head .sub{font-style:italic;color:#6b4a1a;font-size:1.1rem}
+.card{background:#fffdf5;border-radius:6px;padding:9px;margin:26px auto 0;max-width:420px;box-shadow:0 24px 44px -20px rgba(90,50,0,.45)}
+.card .frame{border:1px solid rgba(201,138,0,.55);outline:1px solid rgba(201,138,0,.25);outline-offset:-6px;border-radius:4px;padding:34px 18px 30px}
+.datebox{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 6px;color:var(--red)}
+.datebox .side{font-family:var(--caps);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;min-width:78px;padding:6px 0;border-top:1px solid rgba(201,138,0,.6);border-bottom:1px solid rgba(201,138,0,.6)}
+.datebox .day{font-family:var(--caps);font-size:3.6rem;line-height:1;color:var(--holud-dk)}
+.time{font-style:italic;font-size:1.12rem;color:#5a3a12}
+.venue-name{font-family:var(--script);font-size:2.7rem;color:var(--red);line-height:1.1;margin-top:8px}
+.addr{font-size:1.12rem;margin-top:6px}
+.map{height:190px;margin:20px -4px 0;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(201,138,0,.4)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;margin-top:20px;width:100%;
+  font-family:var(--caps);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  background:linear-gradient(180deg,#a3212f,var(--red-dk));color:var(--ivory);box-shadow:0 10px 24px rgba(110,15,30,.3)}
+.btn.outline{background:none;box-shadow:none;border:1px solid var(--holud-dk);color:var(--red);width:auto}
+.btn:focus-visible,.env:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+.wear{margin-top:30px}
+.wear h3{font-family:var(--script);font-weight:400;font-size:2.4rem;color:var(--red);line-height:1.1}
+.wear p{font-style:italic;color:#5a3a12}
+
+.btn.gold{background:linear-gradient(180deg,var(--holud-lt),var(--holud));color:var(--red-dk);box-shadow:0 8px 20px rgba(120,80,0,.28)}
+.reply{position:relative;text-align:center;padding:56px 22px 60px;color:var(--ivory);
+  background:radial-gradient(90% 80% at 50% 40%,#2c6a3d 0%,var(--leaf) 60%,var(--leaf-dk) 100%)}
+.reply .caps{color:var(--holud-lt)}
+.reply h2{font-family:var(--script);font-weight:400;font-size:3.2rem;color:var(--holud-lt);line-height:1.1;margin:6px 0 8px}
+.reply .btn{width:auto;min-width:180px}
+.reply .fine{font-style:italic;opacity:.8;margin-top:14px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(18,48,27,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.show{opacity:1;visibility:visible}
+.sheet{position:relative;width:100%;max-width:var(--col);max-height:92dvh;overflow:auto;background:var(--ivory);border-radius:18px 18px 0 0;padding:28px 20px calc(28px + env(safe-area-inset-bottom));text-align:left;transform:translateY(30px);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.modal.show .sheet{transform:none}
+.sheet .x{position:absolute;right:8px;top:4px;width:48px;height:48px;font-size:1.8rem;color:var(--holud-dk)}
+.sheet .fl{display:block;font-size:1.08rem;color:var(--ink);margin:16px 0 6px}
+.sheet input,.sheet textarea{width:100%;font:inherit;font-size:1.1rem;padding:13px 14px;border:1px solid #b08a3c;border-radius:10px;background:#fffdf5;color:var(--ink)}
+.sheet input:focus,.sheet textarea:focus{outline:2px solid var(--marigold);outline-offset:1px}
+.ab{display:flex;gap:10px;flex-wrap:wrap}
+.ab button{flex:1 1 140px;min-height:50px;padding:10px 12px;border:1px solid #b08a3c;border-radius:999px;font-size:1.05rem;background:#fffdf5}
+.ab button.sel{background:var(--red);border-color:var(--red);color:var(--ivory)}
+.ab button:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+.msg-err{color:#9B2D20;font-size:1rem;margin-top:6px}
+.sheet h3{font-family:var(--script);font-weight:400;font-size:2.8rem;color:var(--red)}
+#thanksMsg{font-style:italic;font-size:1.1rem;color:#5a3a12;margin:10px 0 6px}
+footer{position:relative;text-align:center;padding:50px 22px 60px;background:linear-gradient(180deg,var(--ivory) 0%,#fdeeb9 100%)}
+footer .big{font-style:italic;font-size:1.25rem;color:#5a3a12}
+footer .script{font-size:3rem;color:var(--red);margin-top:16px}
+footer .fam{color:var(--holud-dk);margin-top:10px}
+
+@media (max-width:360px){.hero .names .script{font-size:2.8rem}.chapter .head h2{font-size:2.9rem}.datebox .day{font-size:3rem}.datebox .side{min-width:66px;letter-spacing:.16em}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro" role="dialog" aria-label="You have an invitation">
+  <p class="caps top">You have an invitation</p>
+  <button class="env" id="env" aria-label="Open the invitation">
+    <div class="back"></div>
+    <div class="letter">
+      <span class="bn" lang="bn">গায়ে হলুদ</span>
+      <span class="caps">Shaira &amp; Nahid · 25 March 2027</span>
+    </div>
+    <div class="bottom"></div>
+    <div class="flap"></div>
+    <div class="seal">S&amp;N</div>
+  </button>
+  <p class="guest">for our dearest guests</p>
+  <p class="caps tap">Tap to open</p>
+</div>
+
+<div id="petals" aria-hidden="true"></div>
+
+<main id="top">
+  <header class="hero">
+    <div class="garlands" id="garlands" aria-hidden="true"></div>
+    <p class="caps together rv">Together with our families</p>
+
+    <!-- KULA: sample drawing. Replace with the family's kula photo when it arrives. -->
+    <svg class="kula rv d1" viewBox="0 0 400 400" role="img" aria-label="A decorated kula with the words Gaye Holud in Bangla">
+      <defs>
+        <pattern id="weave" width="22" height="22" patternUnits="userSpaceOnUse">
+          <rect width="22" height="22" fill="#E9C98A"/>
+          <rect x="0" y="0" width="11" height="11" fill="#DDB56C"/>
+          <rect x="11" y="11" width="11" height="11" fill="#DDB56C"/>
+          <path d="M0 11H22M11 0V22" stroke="#B98B3E" stroke-width="1" opacity=".55"/>
+        </pattern>
+        <radialGradient id="glow" cx="50%" cy="48%" r="55%">
+          <stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE9A6" stop-opacity=".75"/><stop offset="1" stop-color="#F2C24A" stop-opacity=".1"/>
+        </radialGradient>
+        <g id="mg">
+          <circle r="21" fill="#C96400"/>
+          <g fill="#F08A00"><circle r="8" cx="0" cy="-14"/><circle r="8" cx="10" cy="-10"/><circle r="8" cx="14" cy="0"/><circle r="8" cx="10" cy="10"/><circle r="8" cx="0" cy="14"/><circle r="8" cx="-10" cy="10"/><circle r="8" cx="-14" cy="0"/><circle r="8" cx="-10" cy="-10"/></g>
+          <g fill="#F9B21A"><circle r="6" cx="0" cy="-7"/><circle r="6" cx="6.6" cy="-2.2"/><circle r="6" cx="4.1" cy="5.7"/><circle r="6" cx="-4.1" cy="5.7"/><circle r="6" cx="-6.6" cy="-2.2"/></g>
+          <circle r="4.5" fill="#FFD84D"/>
+        </g>
+        <g id="lf"><path d="M0 0C10 -12 28 -12 38 0C28 12 10 12 0 0Z" fill="#2E6B3B"/><path d="M2 0H36" stroke="#1F4A2C" stroke-width="1.2"/></g>
+      </defs>
+      <!-- tray: rounded back, straight open front -->
+      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330 Z" fill="url(#weave)"/>
+      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330 Z" fill="url(#glow)"/>
+      <!-- rim -->
+      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330" fill="none" stroke="#7A1420" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330" fill="none" stroke="#F2B705" stroke-width="3.5" stroke-dasharray="1 13" stroke-linecap="round"/>
+      <path d="M34 334 H366" stroke="#B98B3E" stroke-width="7" stroke-linecap="round"/>
+      <!-- painted alpona border -->
+      <path d="M66 318 L66 192 C66 114 126 62 200 62 C274 62 334 114 334 192 L334 318" fill="none" stroke="#8E1B2A" stroke-width="2.2" stroke-dasharray="10 7" opacity=".8"/>
+      <g fill="#FFFFFF" stroke="#8E1B2A" stroke-width="1.4">
+        <circle cx="200" cy="86" r="6"/><circle cx="150" cy="98" r="5"/><circle cx="250" cy="98" r="5"/><circle cx="110" cy="130" r="5"/><circle cx="290" cy="130" r="5"/>
+      </g>
+      <!-- words -->
+      <text x="200" y="212" text-anchor="middle" font-family="Galada,'Noto Serif Bengali','Kohinoor Bangla',serif" font-size="66" fill="#7A1420" lang="bn">গায়ে হলুদ</text>
+      <path d="M128 240 H184 M216 240 H272" stroke="#C98A00" stroke-width="1.6"/>
+      <rect x="194" y="234" width="12" height="12" transform="rotate(45 200 240)" fill="#F08A00"/>
+      <!-- flowers along the open front -->
+      <g transform="translate(64 322)"><use href="#lf" transform="rotate(200) translate(6 0)"/><use href="#mg"/></g>
+      <g transform="translate(108 334)"><use href="#mg" transform="scale(.8)"/></g>
+      <use href="#lf" transform="translate(126 332) rotate(-18)"/>
+      <g transform="translate(336 322)"><use href="#lf" transform="rotate(-20) translate(6 0)"/><use href="#mg"/></g>
+      <g transform="translate(292 334)"><use href="#mg" transform="scale(.8)"/></g>
+      <use href="#lf" transform="translate(274 332) rotate(198)"/>
+      <g transform="translate(200 340)"><use href="#mg" transform="scale(.62)"/></g>
+    </svg>
+
+    <h1 class="names rv d2"><span class="script">Shaira</span><span class="amp">&amp;</span><span class="script">Nahid</span></h1>
+    <p class="invite rv d3">invite you to celebrate their Gaye Holud</p>
+    <a class="scroll-cue caps" href="#details">Scroll<span></span></a>
+  </header>
+
+  <section class="chapter" id="details">
+    <div class="head rv">
+      <p class="caps">Save the date</p>
+      <h2>The Evening</h2>
+      <p class="sub">An evening of turmeric, colour and song</p>
+      <div class="divider"><i></i></div>
+    </div>
+
+    <article class="card rv">
+      <div class="frame">
+        <p class="caps" style="color:var(--holud-dk)">Gaye Holud</p>
+        <div class="datebox">
+          <div class="side">Thursday</div>
+          <div class="day">25</div>
+          <div class="side">March<br>2027</div>
+        </div>
+        <p class="time">The evening begins at <b style="color:var(--red);font-weight:600">5:00 pm</b></p>
+        <button class="btn gold rsvp-open" type="button">RSVP</button>
+        <div class="divider"><i></i></div>
+        <p class="caps" style="color:var(--holud-dk)">The Venue</p>
+        <div class="venue-name">Club Redstone</div>
+        <p class="addr">40 Eaglehawk Street<br>Sunbury, Victoria 3429</p>
+        <div class="map">
+          <iframe title="Map to Club Redstone" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Club%20Redstone%2C%2040%20Eaglehawk%20Street%2C%20Sunbury%20VIC%203429&amp;z=14&amp;output=embed"></iframe>
+        </div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Club%20Redstone%2C%2040%20Eaglehawk%20Street%2C%20Sunbury%20VIC%203429">Open in Google Maps</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="reply" id="rsvp">
+    <p class="caps rv">RSVP</p>
+    <h2 class="rv">Kindly Reply</h2>
+    <p class="rv" style="font-style:italic">Gaye Holud · Thursday, 25 March 2027 · from 5:00 pm</p>
+    <button class="btn gold rsvp-open rv" type="button">RSVP</button>
+    <p class="fine rv">It takes less than a minute.</p>
+  </section>
+
+  <footer>
+    <div class="divider rv"><i></i></div>
+    <p class="big rv">We would love to have you with us.</p>
+    <p class="script rv">Shaira &amp; Nahid</p>
+    <p class="caps fam rv">With love, from both our families</p>
+    <button class="btn outline rv" id="replay" type="button">Replay the opening</button>
+  </footer>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <form class="sheet" id="rsvpForm" role="dialog" aria-modal="true" aria-labelledby="mTitle" novalidate>
+    <button class="x" id="closeRsvp" type="button" aria-label="Close">×</button>
+    <p class="caps" id="mTitle" style="text-align:center;color:var(--holud-dk);margin-bottom:14px">RSVP · Gaye Holud</p>
+    <div id="formBody">
+      <label class="fl" for="rName">Your full name</label>
+      <input type="text" id="rName" autocomplete="name" maxlength="80">
+      <p class="msg-err" id="nameErr" hidden>Please type your full name.</p>
+      <p class="fl" id="attLbl">Will you join us?</p>
+      <div class="ab" role="radiogroup" aria-labelledby="attLbl">
+        <button type="button" role="radio" aria-checked="false" data-attend="yes">Joyfully accept</button>
+        <button type="button" role="radio" aria-checked="false" data-attend="no">Regretfully decline</button>
+      </div>
+      <p class="msg-err" id="attErr" hidden>Please choose accept or decline.</p>
+      <label class="fl" for="rNote">A note for the couple (optional)</label>
+      <textarea id="rNote" rows="3" maxlength="600"></textarea>
+      <p class="msg-err" id="sendErr" role="alert" hidden>Sorry, your reply was not saved. Your answers are still here. Please check your internet and try again.</p>
+      <button class="btn" type="submit" id="sendBtn">Send RSVP</button>
+    </div>
+    <div id="doneBody" hidden style="text-align:center">
+      <h3>Thank you</h3>
+      <p id="thanksMsg" role="status"></p>
+      <button class="btn outline" type="button" id="doneBtn" style="width:100%">Close</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* marigold garlands */
+(function(){
+  const box = document.getElementById("garlands"), n = [5,8,6,9,6,8,5];
+  n.forEach((len,i)=>{ const g=document.createElement("div"); g.className="garland"; g.style.left=(6+i*14.6)+"%"; g.style.animationDelay=(-i*.8)+"s";
+    for(let k=0;k<len;k++) g.appendChild(document.createElement("b")); box.appendChild(g); });
+})();
+/* envelope */
+const intro=document.getElementById("intro"), env=document.getElementById("env");
+function revealHero(){ document.querySelectorAll(".hero .rv").forEach(el=>el.classList.add("in")); }
+function openEnvelope(){
+  if (env.classList.contains("open")) return;
+  env.classList.add("open");
+  setTimeout(()=>{ intro.classList.add("gone"); document.body.classList.remove("locked"); revealHero(); burst(); }, reduce ? 200 : 1900);
+}
+intro.addEventListener("click", openEnvelope);
+document.getElementById("replay").addEventListener("click", ()=>{
+  window.scrollTo({top:0}); env.classList.remove("open"); intro.classList.remove("gone"); document.body.classList.add("locked");
+  document.querySelectorAll(".hero .rv").forEach(el=>el.classList.remove("in"));
+});
+document.querySelector(".scroll-cue").addEventListener("click", e=>{ e.preventDefault();
+  document.getElementById("details").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
+/* RSVP: saved to the "Gaye Holud" tab of the wedding RSVP Google Sheet */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyw-d5IgHYmxcZ5Voofxdw5srXDqrDX-n1YqdfFKSX4T-SetxDlSe9Mi-pR-dygiS0B/exec";
+const modal = document.getElementById("modal"), $ = id => document.getElementById(id);
+let attending = "", lastFocus = null;
+function openM(){ lastFocus = document.activeElement; if (!$("doneBody").hidden){ $("rsvpForm").reset(); pickAtt(""); $("doneBody").hidden = true; $("formBody").hidden = false; }
+  modal.classList.add("show"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("locked"); }
+function closeM(){ modal.classList.remove("show"); modal.setAttribute("aria-hidden","true"); document.body.classList.remove("locked"); if (lastFocus) try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+function pickAtt(v){ attending = v; modal.querySelectorAll("[data-attend]").forEach(b=>{ const on = b.dataset.attend === v; b.classList.toggle("sel", on); b.setAttribute("aria-checked", on ? "true" : "false"); }); if (v) $("attErr").hidden = true; }
+document.querySelectorAll(".rsvp-open").forEach(b=>b.addEventListener("click", openM));
+$("closeRsvp").addEventListener("click", closeM); $("doneBtn").addEventListener("click", closeM);
+modal.addEventListener("click", e=>{ if (e.target === modal) closeM(); });
+addEventListener("keydown", e=>{ if (e.key === "Escape" && modal.classList.contains("show")) closeM(); });
+modal.querySelectorAll("[data-attend]").forEach(b=>b.addEventListener("click", ()=>pickAtt(b.dataset.attend)));
+$("rName").addEventListener("input", ()=>{ $("nameErr").hidden = true; });
+$("rsvpForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const btn = $("sendBtn"); if (btn.disabled) return;
+  const name = $("rName").value.replace(/\s+/g," ").trim();
+  $("nameErr").hidden = name.length >= 2; $("attErr").hidden = !!attending; $("sendErr").hidden = true;
+  if (name.length < 2){ $("rName").focus(); return; }
+  if (!attending) return;
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 20000);
+    let res; try { res = await fetch(SHEET_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, signal: ctl.signal,
+      body: JSON.stringify({ event:"holud", name, attending, message: $("rNote").value, page: location.pathname.slice(0,100) }) }); } finally { clearTimeout(timer); }
+    const d = await res.json(); if (!d || !d.ok) throw new Error("not saved");
+    /* "Thank you" only after the sheet confirms the row was saved */
+    $("thanksMsg").textContent = attending === "yes" ? `Thank you, ${name}. Your reply has been received and we can't wait to celebrate with you.` : `Thank you, ${name}. Your reply has been received. You will be missed.`;
+    $("formBody").hidden = true; $("doneBody").hidden = false; burst();
+  } catch(err){ $("sendErr").hidden = false; }
+  btn.disabled = false; btn.textContent = "Send RSVP";
+});
+/* petals */
+const petalBox=document.getElementById("petals"), colors=["#F2B705","#F08A00","#FBD54A","#FFE9A6","#8E1B2A"];
+function petal(){
+  if (document.hidden) return;
+  const p=document.createElement("span"); p.className="petal";
+  p.style.left=Math.random()*100+"vw"; p.style.background=colors[Math.floor(Math.random()*colors.length)];
+  p.style.setProperty("--dx",(Math.random()*160-80)+"px"); p.style.setProperty("--rot",(Math.random()*720-360)+"deg");
+  const dur=9+Math.random()*8; p.style.animationDuration=dur+"s"; p.style.transform=`scale(${.6+Math.random()*.7})`;
+  petalBox.appendChild(p); setTimeout(()=>p.remove(),dur*1000);
+}
+if(!reduce) setInterval(petal,1700);
+function burst(){ if(!reduce) for(let i=0;i<14;i++) setTimeout(petal,i*90); }
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>{ if(!el.closest(".hero")) io.observe(el); });
+</script>
+</body>
+</html>
