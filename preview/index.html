@@ -454,6 +454,10 @@ footer > *{position:relative}
 #ytwrap{position:fixed;left:-420px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden}
 .sheet .x{width:48px;height:48px;right:8px;top:4px}
 #intro{cursor:pointer}
+/* readability: the smallest labels, a little larger */
+.step .bk,.step .skip{font-size:.74rem}
+.tl-card .caps,.cd small{font-size:.66rem}.tl-dot small{font-size:.52rem}
+.rsvp .fine{opacity:.8}
 </style>
 </head>
 <body class="locked">
@@ -990,7 +994,8 @@ $("sendBtn").onclick = async ()=>{
   btn.disabled = true; btn.textContent = "Sending…";
   try {
     /* "Thank you" only shows once the Google Sheet confirms the row was saved */
-    const res = await fetch(SHEET_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    let res; try { res = await fetch(SHEET_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(data), signal: ctl.signal }); } finally { clearTimeout(timer); }
     const d = await res.json();
     if (!d || !d.ok) throw new Error((d && d.error) || "not saved");
     $("thanksMsg").textContent = yes
@@ -1008,7 +1013,7 @@ function resetRsvp(){
   $("findErr").classList.remove("show"); $("matches").innerHTML = "";
   show("find", false);
 }
-const openM = ()=>{ resetRsvp(); if(lenis) lenis.stop(); modal.classList.add("show"); modal.setAttribute("aria-hidden","false"); };
+const openM = ()=>{ const cur = steps.find(x=>x.classList.contains("on")); if (!cur || cur.dataset.step === "done" || cur.dataset.step === "find") resetRsvp(); if(lenis) lenis.stop(); modal.classList.add("show"); modal.setAttribute("aria-hidden","false"); };
 const closeM = ()=>{ if(lenis && !document.body.classList.contains("locked")) lenis.start(); modal.classList.remove("show"); modal.setAttribute("aria-hidden","true"); };
 document.querySelectorAll(".rsvp-open").forEach(b=>b.onclick = openM);
 $("closeRsvp").onclick = closeM; $("doneBtn").onclick = closeM;
