@@ -196,50 +196,57 @@ footer .fam{color:var(--holud-dk);margin-top:10px}
     <div class="garlands" id="garlands" aria-hidden="true"></div>
     <p class="caps together rv">Together with our families</p>
 
-    <!-- KULA: sample drawing. Replace with the family's kula photo when it arrives. -->
-    <svg class="kula rv d1" viewBox="0 0 400 400" role="img" aria-label="A decorated kula with the words Gaye Holud in Bangla">
+    <!-- HOLUD TRAY: own drawing in the style of the family's reference photo (green drape with the names). -->
+    <svg class="kula rv d1" viewBox="0 0 400 410" role="img" aria-label="A decorated holud tray. The green drape reads Shaira and Nahid, Gaye Holud">
       <defs>
-        <pattern id="weave" width="22" height="22" patternUnits="userSpaceOnUse">
-          <rect width="22" height="22" fill="#E9C98A"/>
-          <rect x="0" y="0" width="11" height="11" fill="#DDB56C"/>
-          <rect x="11" y="11" width="11" height="11" fill="#DDB56C"/>
-          <path d="M0 11H22M11 0V22" stroke="#B98B3E" stroke-width="1" opacity=".55"/>
-        </pattern>
-        <radialGradient id="glow" cx="50%" cy="48%" r="55%">
-          <stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE9A6" stop-opacity=".75"/><stop offset="1" stop-color="#F2C24A" stop-opacity=".1"/>
-        </radialGradient>
-        <g id="mg">
-          <circle r="21" fill="#C96400"/>
-          <g fill="#F08A00"><circle r="8" cx="0" cy="-14"/><circle r="8" cx="10" cy="-10"/><circle r="8" cx="14" cy="0"/><circle r="8" cx="10" cy="10"/><circle r="8" cx="0" cy="14"/><circle r="8" cx="-10" cy="10"/><circle r="8" cx="-14" cy="0"/><circle r="8" cx="-10" cy="-10"/></g>
-          <g fill="#F9B21A"><circle r="6" cx="0" cy="-7"/><circle r="6" cx="6.6" cy="-2.2"/><circle r="6" cx="4.1" cy="5.7"/><circle r="6" cx="-4.1" cy="5.7"/><circle r="6" cx="-6.6" cy="-2.2"/></g>
-          <circle r="4.5" fill="#FFD84D"/>
-        </g>
-        <g id="lf"><path d="M0 0C10 -12 28 -12 38 0C28 12 10 12 0 0Z" fill="#2E6B3B"/><path d="M2 0H36" stroke="#1F4A2C" stroke-width="1.2"/></g>
+        <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E8E4A"/><stop offset=".5" stop-color="#2A6E38"/><stop offset="1" stop-color="#174A25"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D76B"/><stop offset=".5" stop-color="#C9962A"/><stop offset="1" stop-color="#9A6E12"/></linearGradient>
+        <linearGradient id="ylw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD83A"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
+        <g id="rs"><circle r="17"/><path d="M-9 2C-8 -9 8 -10 9 1C10 9 -4 10 -4 2C-4 -3 4 -3 3 2" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.6" stroke-linecap="round"/><path d="M-15 -4C-10 -16 10 -16 15 -4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g id="lf"><path d="M0 0C10 -12 28 -12 38 0C28 12 10 12 0 0Z" fill="#2E6B3B"/><path d="M2 0H36" stroke="#174A25" stroke-width="1.2"/></g>
       </defs>
-      <!-- tray: rounded back, straight open front -->
-      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330 Z" fill="url(#weave)"/>
-      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330 Z" fill="url(#glow)"/>
-      <!-- rim -->
-      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330" fill="none" stroke="#7A1420" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M40 330 L40 190 C40 96 112 36 200 36 C288 36 360 96 360 190 L360 330" fill="none" stroke="#F2B705" stroke-width="3.5" stroke-dasharray="1 13" stroke-linecap="round"/>
-      <path d="M34 334 H366" stroke="#B98B3E" stroke-width="7" stroke-linecap="round"/>
-      <!-- painted alpona border -->
-      <path d="M66 318 L66 192 C66 114 126 62 200 62 C274 62 334 114 334 192 L334 318" fill="none" stroke="#8E1B2A" stroke-width="2.2" stroke-dasharray="10 7" opacity=".8"/>
-      <g fill="#FFFFFF" stroke="#8E1B2A" stroke-width="1.4">
-        <circle cx="200" cy="86" r="6"/><circle cx="150" cy="98" r="5"/><circle cx="250" cy="98" r="5"/><circle cx="110" cy="130" r="5"/><circle cx="290" cy="130" r="5"/>
+      <!-- tray -->
+      <path d="M46 296H354L386 350H14Z" fill="url(#ylw)"/>
+      <path d="M46 296H354L386 350H14Z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="12" y="350" width="376" height="30" rx="3" fill="url(#gold)"/>
+      <path d="M12 358H388M12 372H388" stroke="#7A560C" stroke-width="1" opacity=".5"/>
+      <circle cx="24" cy="392" r="7" fill="#C2185B"/><circle cx="24" cy="381" r="3" fill="#F6D76B"/><circle cx="40" cy="392" r="7" fill="#1F7A3A"/><circle cx="40" cy="381" r="3" fill="#F6D76B"/><circle cx="56" cy="392" r="7" fill="#1E4FA3"/><circle cx="56" cy="381" r="3" fill="#F6D76B"/><circle cx="72" cy="392" r="7" fill="#F2B705"/><circle cx="72" cy="381" r="3" fill="#F6D76B"/><circle cx="88" cy="392" r="7" fill="#D84315"/><circle cx="88" cy="381" r="3" fill="#F6D76B"/><circle cx="104" cy="392" r="7" fill="#C2185B"/><circle cx="104" cy="381" r="3" fill="#F6D76B"/><circle cx="120" cy="392" r="7" fill="#1F7A3A"/><circle cx="120" cy="381" r="3" fill="#F6D76B"/><circle cx="136" cy="392" r="7" fill="#1E4FA3"/><circle cx="136" cy="381" r="3" fill="#F6D76B"/><circle cx="152" cy="392" r="7" fill="#F2B705"/><circle cx="152" cy="381" r="3" fill="#F6D76B"/><circle cx="168" cy="392" r="7" fill="#D84315"/><circle cx="168" cy="381" r="3" fill="#F6D76B"/><circle cx="184" cy="392" r="7" fill="#C2185B"/><circle cx="184" cy="381" r="3" fill="#F6D76B"/><circle cx="200" cy="392" r="7" fill="#1F7A3A"/><circle cx="200" cy="381" r="3" fill="#F6D76B"/><circle cx="216" cy="392" r="7" fill="#1E4FA3"/><circle cx="216" cy="381" r="3" fill="#F6D76B"/><circle cx="232" cy="392" r="7" fill="#F2B705"/><circle cx="232" cy="381" r="3" fill="#F6D76B"/><circle cx="248" cy="392" r="7" fill="#D84315"/><circle cx="248" cy="381" r="3" fill="#F6D76B"/><circle cx="264" cy="392" r="7" fill="#C2185B"/><circle cx="264" cy="381" r="3" fill="#F6D76B"/><circle cx="280" cy="392" r="7" fill="#1F7A3A"/><circle cx="280" cy="381" r="3" fill="#F6D76B"/><circle cx="296" cy="392" r="7" fill="#1E4FA3"/><circle cx="296" cy="381" r="3" fill="#F6D76B"/><circle cx="312" cy="392" r="7" fill="#F2B705"/><circle cx="312" cy="381" r="3" fill="#F6D76B"/><circle cx="328" cy="392" r="7" fill="#D84315"/><circle cx="328" cy="381" r="3" fill="#F6D76B"/><circle cx="344" cy="392" r="7" fill="#C2185B"/><circle cx="344" cy="381" r="3" fill="#F6D76B"/><circle cx="360" cy="392" r="7" fill="#1F7A3A"/><circle cx="360" cy="381" r="3" fill="#F6D76B"/><circle cx="376" cy="392" r="7" fill="#1E4FA3"/><circle cx="376" cy="381" r="3" fill="#F6D76B"/>
+      <!-- frame: post and beam -->
+      <rect x="64" y="112" width="9" height="190" fill="url(#gold)"/>
+      <rect x="64" y="112" width="120" height="8" fill="url(#gold)"/>
+      <circle cx="112" cy="128" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="140" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="152" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="164" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="176" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="112" cy="188" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="128" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="140" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="152" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="164" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="176" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="188" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="200" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="212" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="134" cy="224" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="128" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="140" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="152" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="164" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/><circle cx="156" cy="176" r="3" fill="#FFF8E6" stroke="#C9A24A" stroke-width=".6"/>
+      <!-- green drape with the names -->
+      <path d="M176 92H366V300H176Z" fill="url(#gd)"/>
+      <path d="M176 92C230 150 300 250 366 300H176Z" fill="#fff" opacity=".06"/>
+      <g fill="none" stroke="#0E3A1B" stroke-opacity=".35" stroke-width="2"><path d="M196 92C214 170 280 262 366 288"/><path d="M226 92C246 150 300 228 366 256"/><path d="M262 92C282 136 324 190 366 214"/><path d="M300 92C318 122 344 152 366 168"/></g>
+      <path d="M176 92H366V300H176Z" fill="none" stroke="url(#gold)" stroke-width="6"/>
+      <path d="M184 100H358V292H184Z" fill="none" stroke="#F6D76B" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <g text-anchor="middle" fill="#F8DD7A" stroke="#7A560C" stroke-width=".5" paint-order="stroke">
+        <text x="271" y="152" font-family="'Great Vibes',cursive" font-size="47">Shaira</text>
+        <text x="271" y="180" font-family="'Great Vibes',cursive" font-size="26">&amp;</text>
+        <text x="271" y="220" font-family="'Great Vibes',cursive" font-size="47">Nahid</text>
+        <text x="271" y="270" font-family="Galada,'Noto Serif Bengali','Kohinoor Bangla',serif" font-size="33" lang="bn">গায়ে হলুদ</text>
       </g>
-      <!-- words -->
-      <text x="200" y="212" text-anchor="middle" font-family="Galada,'Noto Serif Bengali','Kohinoor Bangla',serif" font-size="66" fill="#7A1420" lang="bn">গায়ে হলুদ</text>
-      <path d="M128 240 H184 M216 240 H272" stroke="#C98A00" stroke-width="1.6"/>
-      <rect x="194" y="234" width="12" height="12" transform="rotate(45 200 240)" fill="#F08A00"/>
-      <!-- flowers along the open front -->
-      <g transform="translate(64 322)"><use href="#lf" transform="rotate(200) translate(6 0)"/><use href="#mg"/></g>
-      <g transform="translate(108 334)"><use href="#mg" transform="scale(.8)"/></g>
-      <use href="#lf" transform="translate(126 332) rotate(-18)"/>
-      <g transform="translate(336 322)"><use href="#lf" transform="rotate(-20) translate(6 0)"/><use href="#mg"/></g>
-      <g transform="translate(292 334)"><use href="#mg" transform="scale(.8)"/></g>
-      <use href="#lf" transform="translate(274 332) rotate(198)"/>
-      <g transform="translate(200 340)"><use href="#mg" transform="scale(.62)"/></g>
+      <path d="M214 236H250M292 236H328" stroke="#F6D76B" stroke-width="1.2"/><rect x="266" y="231" width="10" height="10" transform="rotate(45 271 236)" fill="#F2B705"/>
+      <!-- flowers on the corner of the frame -->
+      <use href="#lf" transform="translate(70 232) rotate(100) scale(1.2)"/><use href="#lf" transform="translate(150 96) rotate(-12)"/><use href="#lf" transform="translate(40 150) rotate(200)"/>
+      <use href="#rs" transform="translate(74 206) scale(.8)" fill="#D95C8A"/>
+      <use href="#rs" transform="translate(60 170) scale(1.25)" fill="#FFF1C4"/>
+      <use href="#rs" transform="translate(86 132) scale(1.05)" fill="#F2B705"/>
+      <use href="#rs" transform="translate(58 122) scale(.8)" fill="#7DB04A"/>
+      <use href="#rs" transform="translate(122 104) scale(1.3)" fill="#FFE9A6"/>
+      <use href="#rs" transform="translate(160 100) scale(.85)" fill="#D95C8A"/>
+      <use href="#rs" transform="translate(186 94) scale(.7)" fill="#F08A00"/>
+      <use href="#rs" transform="translate(96 164) scale(.6)" fill="#F08A00"/>
+      <!-- holud bowl and flowers on the tray -->
+      <ellipse cx="150" cy="326" rx="58" ry="13" fill="#000" opacity=".12"/>
+      <path d="M96 308C100 340 200 340 204 308Z" fill="#1F6B34"/>
+      <ellipse cx="150" cy="308" rx="54" ry="11" fill="#FFC400" stroke="url(#gold)" stroke-width="4"/>
+      <path d="M118 306C130 296 170 296 182 306" fill="#FFDA4A"/>
+      <use href="#lf" transform="translate(262 332) rotate(190)"/><use href="#lf" transform="translate(330 318) rotate(-30)"/>
+      <use href="#rs" transform="translate(300 322) scale(1.1)" fill="#B7CF4A"/>
+      <use href="#rs" transform="translate(336 334) scale(.8)" fill="#FFE9A6"/>
+      <use href="#rs" transform="translate(270 338) scale(.7)" fill="#D95C8A"/>
     </svg>
 
     <h1 class="names rv d2"><span class="script">Shaira</span><span class="amp">&amp;</span><span class="script">Nahid</span></h1>
