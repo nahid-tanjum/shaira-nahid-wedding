@@ -306,6 +306,7 @@ body.locked main{transform:none;opacity:1}
       <label class="fl" for="rName">Your full name</label>
       <input type="text" id="rName" autocomplete="name" maxlength="80">
       <p class="msg-err" id="nameErr" hidden>Please type your full name.</p>
+      <div class="ab" id="nameMatches" style="margin-top:8px"></div>
       <p class="fl" id="attLbl">Will you join us?</p>
       <div class="ab" role="radiogroup" aria-labelledby="attLbl">
         <button type="button" role="radio" aria-checked="false" data-attend="yes">Joyfully accept</button>
@@ -362,22 +363,51 @@ $("closeRsvp").addEventListener("click", closeM); $("doneBtn").addEventListener(
 modal.addEventListener("click", e=>{ if (e.target === modal) closeM(); });
 addEventListener("keydown", e=>{ if (e.key === "Escape" && modal.classList.contains("show")) closeM(); });
 modal.querySelectorAll("[data-attend]").forEach(b=>b.addEventListener("click", ()=>pickAtt(b.dataset.attend)));
-$("rName").addEventListener("input", ()=>{ $("nameErr").hidden = true; });
+$("rName").addEventListener("input", ()=>{ $("nameErr").hidden = true; $("nameMatches").innerHTML = ""; });
+/* guest list: names are looked up on the family's list (kept in the Google Sheet) */
+async function lookup(event, q){
+  for (let attempt = 0; attempt < 3; attempt++){
+    try {
+      const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 15000);
+      let res; try { res = await fetch(SHEET_URL + "?action=search&event=" + event + "&q=" + encodeURIComponent(q), { signal: ctl.signal }); } finally { clearTimeout(timer); }
+      const d = await res.json(); if (d && d.ok && Array.isArray(d.matches)) return d;
+    } catch(e){}
+    await new Promise(r=>setTimeout(r, 700));
+  }
+  throw new Error("lookup failed");
+}
+
 $("rsvpForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const btn = $("sendBtn"); if (btn.disabled) return;
   const name = $("rName").value.replace(/\s+/g," ").trim();
+  $("nameErr").textContent = "Please type your full name."; $("nameMatches").innerHTML = "";
   $("nameErr").hidden = name.length >= 2; $("attErr").hidden = !!attending; $("sendErr").hidden = true;
   if (name.length < 2){ $("rName").focus(); return; }
   if (!attending) return;
   btn.disabled = true; btn.textContent = "Sending…";
+  let who = name;
+  try {                                               /* find the name on the Gaye Holud guest list */
+    const g = await lookup("holud", name);
+    if (!g.open){                                     /* open = no list uploaded yet, any name is accepted */
+      if (g.matches.length === 1) who = g.matches[0];
+      else {
+        const e = $("nameErr"); e.hidden = false;
+        if (g.matches.length > 1){ e.textContent = "Please choose your name:";
+          g.matches.forEach(m=>{ const b = document.createElement("button"); b.type = "button"; b.textContent = m;
+            b.onclick = ()=>{ $("rName").value = m; $("nameMatches").innerHTML = ""; e.hidden = true; }; $("nameMatches").appendChild(b); }); }
+        else e.textContent = g.many || g.short ? "Please type your full name, first and last." : "Sorry, we couldn't find that name. Please check the spelling, or contact the family.";
+        btn.disabled = false; btn.textContent = "Send RSVP"; return;
+      }
+    }
+  } catch(err){ $("sendErr").hidden = false; btn.disabled = false; btn.textContent = "Send RSVP"; return; }
   try {
     const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 20000);
     let res; try { res = await fetch(SHEET_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, signal: ctl.signal,
-      body: JSON.stringify({ event:"holud", name, attending, message: $("rNote").value, page: location.pathname.slice(0,100) }) }); } finally { clearTimeout(timer); }
+      body: JSON.stringify({ event:"holud", name: who, attending, message: $("rNote").value, page: location.pathname.slice(0,100) }) }); } finally { clearTimeout(timer); }
     const d = await res.json(); if (!d || !d.ok) throw new Error("not saved");
     /* "Thank you" only after the sheet confirms the row was saved */
-    $("thanksMsg").textContent = attending === "yes" ? `Thank you, ${name}. Your reply has been received and we can't wait to celebrate with you.` : `Thank you, ${name}. Your reply has been received. You will be missed.`;
+    $("thanksMsg").textContent = attending === "yes" ? `Thank you, ${who}. Your reply has been received and we can't wait to celebrate with you.` : `Thank you, ${who}. Your reply has been received. You will be missed.`;
     $("formBody").hidden = true; $("doneBody").hidden = false; burst();
   } catch(err){ $("sendErr").hidden = false; }
   btn.disabled = false; btn.textContent = "Send RSVP";

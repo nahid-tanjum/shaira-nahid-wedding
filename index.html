@@ -942,22 +942,37 @@ function next(){
   show(path[path.indexOf(cur)+1]);
 }
 const norm = t => t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-function find(){
-  const raw = $("rName").value.trim(), err = $("findErr"), box = $("matches");
+/* guest list: names are looked up on the family's list (kept in the Google Sheet) */
+async function lookup(event, q){
+  for (let attempt = 0; attempt < 3; attempt++){
+    try {
+      const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 15000);
+      let res; try { res = await fetch(SHEET_URL + "?action=search&event=" + event + "&q=" + encodeURIComponent(q), { signal: ctl.signal }); } finally { clearTimeout(timer); }
+      const d = await res.json(); if (d && d.ok && Array.isArray(d.matches)) return d;
+    } catch(e){}
+    await new Promise(r=>setTimeout(r, 700));
+  }
+  throw new Error("lookup failed");
+}
+async function find(){
+  const raw = $("rName").value.replace(/\s+/g," ").trim(), err = $("findErr"), box = $("matches"), btn = $("findBtn");
+  if (btn.disabled) return;
   err.classList.remove("show"); box.innerHTML = "";
-  if (raw.length < 2){ err.textContent = "Please type your full name."; err.classList.add("show"); return; }
-  if (!GUEST_LIST.length){ pick(raw); return; }
-  const q = norm(raw), qt = q.split(" ");
-  let hits = GUEST_LIST.filter(g => norm(g) === q);
-  if (!hits.length) hits = GUEST_LIST.filter(g => { const gt = norm(g).split(" "); return qt.every(t => gt.some(w => w.startsWith(t))); });
+  const say = t => { err.textContent = t; err.classList.add("show"); };
+  if (raw.length < 2){ say("Please type your full name."); return; }
+  btn.disabled = true; const label = btn.textContent; btn.textContent = "Searching…";
+  let d; try { d = await lookup("wedding", raw); }
+  catch(e){ say("Sorry, we couldn't check the guest list just now. Please check your internet and try again."); return; }
+  finally { btn.disabled = false; btn.textContent = label; }
+  if (d.open){ pick(raw); return; }                 /* no guest list uploaded yet: any name is accepted */
+  const hits = d.matches;
   if (hits.length === 1){ pick(hits[0]); return; }
-  if (hits.length > 1 && hits.length <= 6){
-    err.textContent = "Please choose your name:"; err.classList.add("show");
+  if (hits.length > 1){
+    say("Please choose your name:");
     hits.forEach(h=>{ const b=document.createElement("button"); b.type="button"; b.textContent=h; b.onclick=()=>pick(h); box.appendChild(b); });
     return;
   }
-  err.textContent = hits.length ? "Please type your full name, first and last." : "Sorry, we couldn't find that name. Please check the spelling, or contact the family.";
-  err.classList.add("show");
+  say(d.many || d.short ? "Please type your full name, first and last." : "Sorry, we couldn't find that name. Please check the spelling, or contact the family.");
 }
 function pick(n){ R.name = n; $("guestNm").textContent = n; show("attend"); }
 $("findBtn").onclick = find;
