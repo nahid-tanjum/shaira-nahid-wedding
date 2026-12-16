@@ -833,7 +833,9 @@ parallax();
 document.getElementById("guest").textContent = "for our dearest guests";
 
 /* ---------- music: "Ami Tomar Songe Bendhechi Amar Pran", played through the YouTube player ---------- */
-const SONG_ID = "cgn5YAFuJeo";
+/* each host's invitation link (?h=uncle | nahid | oyshee) can carry its own song, chosen on the family dashboard */
+const HOST = (new URLSearchParams(location.search).get("h") || "").toLowerCase().replace(/[^a-z]/g,"").slice(0,12);
+let SONG_ID = "cgn5YAFuJeo";
 const musicBtn = document.getElementById("musicBtn"), musicLbl = document.getElementById("musicLbl");
 let yt = null, ytReady = false, wantMusic = false;
 function musicUI(){
@@ -847,11 +849,22 @@ window.onYouTubeIframeAPIReady = () => {
   yt = new YT.Player("yt", { width:200, height:200, videoId:SONG_ID,
     playerVars:{ playsinline:1, controls:0, disablekb:1, rel:0, fs:0, iv_load_policy:3 },
     events:{
-      onReady: () => { ytReady = true; if (wantMusic) musicOn(); musicUI(); },
+      onReady: () => { ytReady = true; useSong(SONG_ID); if (wantMusic) musicOn(); musicUI(); },
       onStateChange: e => { if (e.data === 0){ yt.seekTo(0); yt.playVideo(); } musicUI(); },
       onError: () => { musicBtn.hidden = true; }
     } });
 };
+let playingId = SONG_ID;
+function useSong(id){                                   /* switch the player to this host's song */
+  SONG_ID = id; if (!ytReady || id === playingId) return;
+  playingId = id; try { wantMusic ? yt.loadVideoById(id) : yt.cueVideoById(id); } catch(e){}
+}
+if (HOST) (function load(n){
+  fetch(SHEET_URL + "?action=song&event=wedding&h=" + HOST).then(r=>r.json()).then(d=>{
+    if (d && typeof d.song === "string"){ if (d.song){ if (!yt) playingId = SONG_ID = d.song; else useSong(d.song); } }
+    else if (n < 2) setTimeout(()=>load(n+1), 800);
+  }).catch(()=>{ if (n < 2) setTimeout(()=>load(n+1), 800); });
+})(0);
 { const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; t.async = true; document.head.appendChild(t); }
 musicBtn.addEventListener("click", () => { (ytReady && yt.getPlayerState() === 1) ? musicOff() : musicOn(); });
 document.addEventListener("visibilitychange", () => { if (!ytReady) return; if (document.hidden) { try{ yt.pauseVideo(); }catch(e){} } else if (wantMusic) musicOn(); });
@@ -1004,7 +1017,7 @@ $("sendBtn").onclick = async ()=>{
   const yes = R.attending === "yes";
   if (btn.disabled) return;
   const data = { name:R.name, attending: yes ? "yes" : "no", meal: yes ? R.meal : "", dietary: yes ? R.dietary : "",
-    message:R.note, advice: yes ? R.advice : "", page: location.pathname.slice(0,100) };
+    message:R.note, advice: yes ? R.advice : "", page: (location.pathname + (HOST ? "?h=" + HOST : "")).slice(0,100) };
   btn.disabled = true; btn.textContent = "Sending…";
   try {
     /* "Thank you" only shows once the Google Sheet confirms the row was saved */

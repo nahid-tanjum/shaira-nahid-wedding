@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guest lists · Shaira &amp; Nahid</title>
+<title>Wedding dashboard · Shaira &amp; Nahid</title>
 <style>
 :root{--ink:#2B2118;--mut:#6E6257;--line:#E3D9C8;--bg:#FAF6EE;--card:#fff;--wine:#7A1F3D;--gold:#B9770B;--yes:#1E6B3A;--no:#9B2D20;--wait:#7A6A52}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,13 +44,25 @@ li .nm{flex:1;overflow-wrap:anywhere}
 .msg.err{background:#FBE9E6;border-color:#E3B1A8}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .link{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 12px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.views{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line);overflow-x:auto}
+.views button{padding:10px 14px;border:0;background:none;color:var(--mut);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.views button[aria-selected=true]{color:var(--wine);border-bottom-color:var(--wine)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);white-space:nowrap;background:#FBF8F1}
+td.long{min-width:190px;overflow-wrap:anywhere}td.nw{white-space:nowrap}
+.row{display:flex;gap:8px;margin-top:8px}.row input{flex:1;min-width:0;padding:10px;border:1px solid #B9AC96;border-radius:8px;font:inherit;background:#fff}
+.row button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--wine);color:#fff;font-weight:600;white-space:nowrap}
+.lab{font-size:.8rem;font-weight:600;color:var(--mut);margin-top:14px;text-transform:uppercase;letter-spacing:.04em}
+.sec a{color:var(--wine)}
 @media (max-width:820px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>Guest lists</h1><p class="sub">Shaira &amp; Nahid · names here are the ones guests can find when they RSVP.</p></div>
+    <div><h1>Wedding dashboard</h1><p class="sub">Shaira &amp; Nahid · invitation links, guest lists and every reply in one place.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="link" id="refresh" type="button">Refresh</button>
     <a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1lj4kUP_xHipg5UkEd8k3OJDI6uRBBDEt6bfU9Eaw9WY/edit">Open the Google Sheet</a></div>
   </div>
@@ -60,10 +72,19 @@ li .nm{flex:1;overflow-wrap:anywhere}
       <button role="tab" data-ev="wedding" aria-selected="true">Wedding</button>
       <button role="tab" data-ev="holud" aria-selected="false">Gaye Holud</button>
     </div>
+    <div class="views" role="tablist">
+      <button role="tab" data-view="guests" aria-selected="true">Guest lists</button>
+      <button role="tab" data-view="answers" aria-selected="false">Replies &amp; answers</button>
+      <button role="tab" data-view="links" aria-selected="false">Invitation links &amp; songs</button>
+    </div>
     <div class="stats" id="stats"></div>
+    <div id="vAnswers" hidden></div>
+    <div id="vLinks" hidden></div>
+    <div id="vGuests">
     <input class="find" id="find" type="search" placeholder="Search a name in this event" aria-label="Search a name in this event">
     <div class="cols" id="cols"></div>
     <div class="sec extra" id="extra" hidden><h2>Replied, but not on any list <small id="extraN"></small></h2><ul id="extraUl"></ul></div>
+    </div>
   </div>
 </div>
 <script>
@@ -73,7 +94,7 @@ const norm = t => String(t||"").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff ]/g
 /* the private link carries the key after #k= ; it is kept on this device so the page reopens without it */
 let KEY = (location.hash.match(/k=([^&]+)/)||[])[1] || "";
 try { if (KEY) localStorage.setItem("guestKey", KEY); else KEY = localStorage.getItem("guestKey") || ""; } catch(e){}
-let DATA = null, EV = "wedding";
+let DATA = null, EV = "wedding", VIEW = "guests";
 function status(t, err){ const s=$("status"); s.hidden = !t; s.textContent = t||""; s.classList.toggle("err", !!err); }
 async function call(method, body){
   for (let attempt=0; attempt<3; attempt++){
@@ -94,7 +115,63 @@ async function load(){
   try { DATA = await call("GET"); status(""); $("app").hidden = false; render(); }
   catch(e){ status(e.message === "key" ? "This link is not valid. Open the private family link exactly as it was sent to you." : "Could not load the lists. Check your internet and press Refresh.", true); }
 }
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function listOf(r, byName){                              /* whose guest: from the guest list, else from the link they used */
+  const m = String(r.page || "").match(/[?&]h=([a-z]+)/), i = m ? DATA.hosts.indexOf(m[1]) : -1;
+  return byName[norm(r.name)] || (i >= 0 ? DATA.lists[i] + " (link)" : "Not on a list");
+}
+function renderAnswers(){
+  const box = $("vAnswers"); box.innerHTML = "";
+  const reps = (DATA.replies[EV] || []).slice().reverse(), byName = {}, wed = EV === "wedding";
+  DATA.guests.filter(g=>g.event === EV).forEach(g=>byName[norm(g.name)] = g.list);
+  if (wed){ const meals = {}; reps.filter(r=>r.attending === "Yes" && r.meal).forEach(r=>meals[r.meal] = (meals[r.meal] || 0) + 1);
+    const t = Object.keys(meals).map(k=>k + ": " + meals[k]).join("  ·  "); if (t) box.appendChild(el("p", "msg", "Meal choices so far:  " + t)); }
+  if (!reps.length){ box.appendChild(el("p", "empty", "No replies yet.")); return; }
+  const cols = wed ? [["Name","name"],["Coming","attending"],["Meal","meal"],["Dietary needs","dietary"],["Message","message"],["Advice for the couple","advice"],["Whose guest","_l"],["Received","when"]]
+                   : [["Name","name"],["Coming","attending"],["Note","message"],["Whose guest","_l"],["Received","when"]];
+  const tw = el("div", "tw"), tb = el("table"), hr = el("tr");
+  cols.forEach(c=>{ const th = el("th", "", c[0]); th.scope = "col"; hr.appendChild(th); }); tb.appendChild(hr);
+  reps.forEach(r=>{ const tr = el("tr");
+    cols.forEach(c=>{ const v = c[1] === "_l" ? listOf(r, byName) : (r[c[1]] || "");
+      const td = el("td", ["message","advice","dietary"].includes(c[1]) ? "long" : "nw");
+      if (c[1] === "attending") td.appendChild(el("span", "chip " + (v === "Yes" ? "yes" : "no"), v === "Yes" ? "Coming" : "Not coming")); else td.textContent = v || "—";
+      tr.appendChild(td); });
+    tb.appendChild(tr); });
+  tw.appendChild(tb); box.appendChild(tw);
+}
+function renderLinks(){
+  const box = $("vLinks"); box.innerHTML = ""; const wed = EV === "wedding", cols = el("div", "cols");
+  box.appendChild(el("p", "msg", "Each family has its own invitation link with its own song. Every reply, from every link, lands in this same dashboard."));
+  DATA.hosts.forEach((h, i)=>{
+    const sec = el("section", "sec"), url = new URL(wed ? "../" : "../holud/", location.href.split("#")[0]).href + "?h=" + h, song = DATA.songs[EV][h];
+    sec.appendChild(el("h2", "", DATA.lists[i] + "'s invitation"));
+    sec.appendChild(el("p", "lab", (wed ? "Wedding" : "Gaye Holud") + " link to send to guests"));
+    const r1 = el("div", "row"), inp = el("input"), cp = el("button", "", "Copy"); inp.readOnly = true; inp.value = url; inp.setAttribute("aria-label", DATA.lists[i] + " invitation link"); cp.type = "button";
+    cp.onclick = async ()=>{ try { await navigator.clipboard.writeText(url); } catch(e){ inp.select(); document.execCommand("copy"); } cp.textContent = "Copied"; setTimeout(()=>cp.textContent = "Copy", 1600); };
+    r1.append(inp, cp); sec.appendChild(r1);
+    const open = el("a", "", "Open this invitation"); open.href = url; open.target = "_blank"; open.rel = "noopener"; const po = el("p", "note"); po.appendChild(open); sec.appendChild(po);
+    sec.appendChild(el("p", "lab", "Song on this invitation"));
+    const cur = el("p", "note");
+    if (song){ const a = el("a", "", "youtu.be/" + song); a.href = "https://youtu.be/" + song; a.target = "_blank"; a.rel = "noopener"; cur.append("Now playing: ", a); } else cur.textContent = "No song chosen yet, so this invitation is silent.";
+    sec.appendChild(cur);
+    const r2 = el("div", "row"), si = el("input"), sv = el("button", "", "Save song"), note = el("p", "note"); si.placeholder = "Paste a YouTube link"; si.setAttribute("aria-label", "YouTube link for " + DATA.lists[i]); sv.type = "button"; note.setAttribute("role", "status");
+    sv.onclick = async ()=>{
+      if (!si.value.trim()){ note.textContent = "Paste a YouTube link first."; return; }
+      sv.disabled = true; sv.textContent = "Saving…";
+      try { const res = await fetch(API, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ key: KEY, action:"setSong", event: EV, host: h, url: si.value }) }), d = await res.json();
+        if (d.error === "link"){ note.textContent = "That does not look like a YouTube link."; sv.disabled = false; sv.textContent = "Save song"; return; }
+        if (!d.ok || typeof d.song !== "string") throw 0;
+        DATA.songs[EV][h] = d.song; render(); status("Song saved for " + DATA.lists[i] + "'s " + (wed ? "wedding" : "Gaye Holud") + " invitation.");
+      } catch(e){ note.textContent = "Not saved. Please try again."; sv.disabled = false; sv.textContent = "Save song"; }
+    };
+    r2.append(si, sv); sec.append(r2, note); cols.appendChild(sec);
+  });
+  box.appendChild(cols);
+}
 function render(){
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-selected", b.dataset.view === VIEW));
+  $("vGuests").hidden = VIEW !== "guests"; $("vAnswers").hidden = VIEW !== "answers"; $("vLinks").hidden = VIEW !== "links";
+  renderAnswers(); renderLinks();
   document.querySelectorAll("[data-ev]").forEach(b=>b.setAttribute("aria-selected", b.dataset.ev === EV));
   const guests = DATA.guests.filter(g=>g.event === EV), reps = DATA.replies[EV] || [];
   const last = {}; reps.forEach(r=>{ last[norm(r.name)] = r; });           /* latest reply per name wins */
@@ -149,6 +226,7 @@ function render(){
     li.append(nm, ch); $("extraUl").appendChild(li); });
 }
 document.querySelectorAll("[data-ev]").forEach(b=>b.onclick = ()=>{ EV = b.dataset.ev; $("find").value = ""; render(); });
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick = ()=>{ VIEW = b.dataset.view; render(); });
 $("find").addEventListener("input", ()=>DATA && render());
 $("refresh").onclick = load;
 load();
