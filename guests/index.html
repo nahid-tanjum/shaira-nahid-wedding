@@ -32,11 +32,15 @@ textarea:focus,.find:focus{outline:2px solid var(--gold);outline-offset:1px}
 .add:disabled{opacity:.55}
 .note{font-size:.85rem;color:var(--mut);margin-top:6px;min-height:1.2em}
 ul{list-style:none;margin-top:10px}
+.sec ul{margin-bottom:4px}
 li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
 li .nm{flex:1;overflow-wrap:anywhere}
 .chip{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .chip.yes{background:#E3F2E7;color:var(--yes)}.chip.no{background:#F8E4E0;color:var(--no)}.chip.wait{background:#F1ECE2;color:var(--wait)}
 .rm{border:0;background:none;color:var(--mut);font-size:1.2rem;width:36px;height:36px;border-radius:8px}
+.ed{border:1px solid var(--line);background:#fff;color:var(--wine);font-size:.8rem;font-weight:600;min-height:36px;padding:0 10px;border-radius:8px}
+.ed:hover{background:#F3EDE1}
+ol.gl{counter-reset:g}
 .rm:hover{background:#F3EDE1;color:var(--no)}
 .empty{color:var(--mut);font-size:.9rem;padding:8px 0}
 .extra{margin-top:14px}
@@ -200,7 +204,6 @@ function render(){
         status(`Added ${r.added} to ${list}` + (r.skipped ? `, skipped ${r.skipped} already on this event's list.` : "."));
       } catch(e){ note.textContent = "Not saved. Your names are still in the box. Please try again."; btn.disabled = false; btn.textContent = "Add names"; }
     };
-    sec.append(ta, btn, note);
     const ul = document.createElement("ul");
     if (!shown.length){ const p = document.createElement("p"); p.className = "empty"; p.textContent = mine.length ? "No name matches the search." : "No names yet."; sec.appendChild(p); }
     shown.forEach(g=>{
@@ -214,9 +217,21 @@ function render(){
         try { await call("POST", { action:"removeGuest", event: EV, name: g.name }); DATA = await call("GET"); render(); status(`Removed ${g.name}.`); }
         catch(e){ rm.disabled = false; status("Could not remove the name. Please try again.", true); }
       };
-      li.append(nm, ch, rm); ul.appendChild(li);
+      const ed = document.createElement("button"); ed.className = "ed"; ed.type = "button"; ed.textContent = "Edit"; ed.setAttribute("aria-label", "Edit the name " + g.name);
+      ed.onclick = async ()=>{
+        const typed = prompt("Correct the name:", g.name); if (typed == null) return;
+        const nu = typed.replace(/\s+/g, " ").trim(); if (nu.length < 2 || nu === g.name) return;
+        if (norm(nu) !== norm(g.name) && guests.some(x=>norm(x.name) === norm(nu))){ status(nu + " is already on this event's list.", true); return; }
+        ed.disabled = rm.disabled = true; ed.textContent = "Saving…";
+        try { await call("POST", { action:"removeGuest", event: EV, name: g.name });
+          try { await call("POST", { action:"addGuests", event: EV, list, names: [nu] }); }
+          catch(e){ await call("POST", { action:"addGuests", event: EV, list, names: [g.name] }); throw e; }
+          DATA = await call("GET"); render(); status(`Changed "${g.name}" to "${nu}".`);
+        } catch(e){ try { DATA = await call("GET"); render(); } catch(x){} status("The name was not changed. Please try again.", true); }
+      };
+      li.append(nm, ch, ed, rm); ul.appendChild(li);
     });
-    sec.appendChild(ul); cols.appendChild(sec);
+    sec.appendChild(ul); sec.appendChild(el("p", "lab", "Add more names")); sec.append(ta, btn, note); cols.appendChild(sec);
   });
   const extra = Object.values(last).filter(r=>!onList[norm(r.name)]);
   $("extra").hidden = !extra.length; $("extraN").textContent = extra.length ? extra.length + " replies" : "";
